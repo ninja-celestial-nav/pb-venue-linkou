@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Paddle Review · 場館經營特刊：林口的第 17 面球場</title>
+<meta name="description" content="林口 1.6 公里內已有 16 面室內匹克球場。一間 2 面匹克球＋1 面 Padel 的新館要怎麼算帳、怎麼經營、何時停損？可互動試算，資料逐條查證。">
+<meta property="og:title" content="The Paddle Review · 林口的第 17 面球場">
+<meta property="og:description" content="2 面匹克球＋1 面 Padel 的場館帳本：試算器、勝率、停損線，逐條查證。">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"QuoteFix";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif"),local("DejaVu Serif"),local("Noto Serif");unicode-range:U+2018-201D}
+:root{
+ --paper:#F4F0E7;--paper2:#EBE5D8;--card:#FBF8F2;
+ --ink:#161513;--ink2:#3B3833;--mute:#6E675D;
+ --rule:rgba(22,21,19,.16);--rule2:rgba(22,21,19,.5);
+ --acc:#A3311D;--acc-soft:rgba(163,49,29,.09);--ok:#2F6B3A;--amber:#9A6A12;
+ --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+ --disp:"Playfair Display","Noto Serif TC",serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+html.en body{font-family:"QuoteFix",var(--serif)}
+html:not(.en) [data-l="en"],html.en [data-l="zh"]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance}
+p,li,td{text-wrap:pretty}
+.nw{white-space:nowrap}
+.only-m{display:none}
+.swipe{display:none;margin-top:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+
+/* running head */
+header.run{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px clamp(14px,4vw,48px)}
+.mast{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1;white-space:nowrap;text-decoration:none}
+.mast i{font-weight:400;color:var(--acc)}
+.run .mid{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.run .right{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+.run .right button{border:1px solid var(--ink);padding:4px 10px}
+.pill{background:var(--acc);color:#fff;padding:5px 12px;text-decoration:none;white-space:nowrap}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+/* pages */
+main{display:block}
+.page{display:none;max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,56px) clamp(16px,4vw,48px) 110px}
+.page.on{display:block;animation:enter .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(20px,5vw,64px);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:24px;margin-bottom:32px}
+h2.h{font-weight:900;font-size:clamp(28px,3.8vw,46px);line-height:1.2;outline:none}
+html.en h2.h,html.en .cover h1{font-family:var(--disp);font-weight:800;letter-spacing:-.01em}
+.rn{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--acc);margin-right:.25em}
+.deck{color:var(--ink2);font-size:16.5px;line-height:1.85}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.src{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--mute);margin-top:10px}
+.src a{color:var(--mute)}
+.ours{display:inline-block;font-family:var(--mono);font-size:12px;border:1px dashed var(--rule2);padding:0 6px;color:var(--mute);margin-left:4px;white-space:nowrap;line-height:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px)}
+.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.block{border-top:3px double var(--ink);padding:16px 0 22px}
+.block h3{font-size:20px;line-height:1.4;margin-bottom:8px}
+html.en .block h3{font-family:var(--disp);font-weight:700}
+.block ul{margin:6px 0 0 1.1em}.block li{margin:6px 0}
+.lede{font-size:17px;line-height:1.95;color:var(--ink2)}
+.lede::first-letter{float:left;font-weight:900;font-size:64px;line-height:.9;padding:8px 10px 0 0;color:var(--acc)}
+html.en .lede::first-letter{font-family:var(--disp);font-size:72px}
+.pull{font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.5;text-align:center;padding:30px clamp(0px,6vw,90px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:34px 0}
+html.en .pull{font-family:var(--disp);font-style:italic;font-weight:700}
+.pull small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;font-style:normal;color:var(--mute);margin-top:10px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);border-bottom:1px solid var(--ink);padding-bottom:36px}
+.issue{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.bigmast{font-family:var(--disp);font-weight:800;font-size:clamp(32px,8.6vw,86px);line-height:1;white-space:nowrap;margin:10px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.bigmast i{font-weight:400;color:var(--acc)}
+.cover-top{display:flex;gap:clamp(16px,3vw,32px);align-items:flex-end}
+.big17{font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(110px,17vw,210px);line-height:.8;color:var(--acc)}
+.cover h1{font-weight:900;font-size:clamp(30px,4.4vw,52px);line-height:1.18;outline:none}
+.cover .sub{font-size:clamp(17px,1.8vw,21px);font-weight:600;line-height:1.6;margin:18px 0}
+.coverlines{border-left:1px solid var(--ink);padding-left:clamp(18px,3vw,36px)}
+.coverlines .label{display:block;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.cl{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.cl:last-child{border-bottom:0}
+.cl:hover h3{color:var(--acc)}
+.cl .n{font-family:var(--disp);font-style:italic;font-size:26px;line-height:1;color:var(--acc);grid-row:span 2}
+.cl h3{font-size:17.5px;line-height:1.4}
+html.en .cl h3{font-family:var(--disp);font-weight:700;font-size:19px}
+.cl p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:28px}
+.gloss div{border-top:1px solid var(--ink);padding-top:10px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.gloss b{display:block;font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+.codecard{border:1px solid var(--ink);padding:12px 14px;margin-top:22px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:14.5px;background:var(--card)}
+.codecard code{font-family:var(--mono);background:var(--ink);color:var(--paper);padding:2px 10px;font-size:15px;letter-spacing:.04em}
+.codecard button{font:12.5px var(--mono);border:1px solid var(--ink);padding:3px 10px}
+.lk{font-family:var(--mono);font-size:12.5px;color:var(--acc)}
+.disc{font-size:13px;color:var(--mute);line-height:1.7;flex-basis:100%}
+
+/* market */
+.courtlist{border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.crow .k{font-family:var(--disp);font-style:italic;font-size:30px;line-height:1;color:var(--acc)}
+.crow b{font-size:16.5px}
+.crow .m{font-size:13.5px;color:var(--mute)}
+.crow .c{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding:10px 0;font-family:var(--mono);font-size:13px}
+.total b{font-family:var(--disp);font-size:34px;font-weight:700;font-style:italic;color:var(--acc)}
+.quiz{border:1px solid var(--ink);padding:18px 20px;background:var(--card)}
+.quiz .q{font-weight:900;font-size:19px;line-height:1.5;margin-bottom:12px}
+html.en .quiz .q{font-family:var(--disp);font-weight:700;font-size:21px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--ink);padding:6px 14px;font-family:var(--mono);font-size:14px}
+.opts button[aria-pressed="true"].right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button[aria-pressed="true"].wrong{background:var(--acc);border-color:var(--acc);color:#fff}
+.reveal{margin-top:12px;font-size:15px;line-height:1.8;min-height:1em}
+.reveal[hidden]{display:none}
+.price{border-top:3px double var(--ink);margin-top:26px}
+.price table{width:100%;border-collapse:collapse;font-size:14.5px}
+.price td,.price th{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.price th{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.03em}
+.price td.n{font-family:var(--mono);white-space:nowrap}
+.price tr.us td{background:var(--acc-soft)}
+
+/* padel */
+.feature{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,34px);margin:30px 0}
+.feature h3{font-size:24px;line-height:1.4;margin-bottom:10px}
+html.en .feature h3{font-family:var(--disp);font-weight:700}
+.feature .cols>div{border-top:1px solid #57534c;padding-top:12px}
+.feature h4{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:#e9a08f;margin-bottom:6px}
+.feature ul{margin-left:1.1em}.feature li{margin:7px 0;color:#e8e3d8}
+.feature .src{color:#bdb6a8}.feature .src a{color:#bdb6a8}
+.feature .ours{border-color:#8b857a;color:#cfc8bb}
+figure.draw{margin:26px 0 8px;border-top:1px solid var(--ink);padding-top:14px}
+figure.draw .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure.draw svg{display:block;width:100%;height:auto;max-width:780px}
+figure.draw figcaption{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:8px;line-height:1.7}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+svg .acc{fill:var(--acc)}
+svg .mut{fill:var(--mute)}
+
+/* ledger */
+table.ledger{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}
+.ledger th,.ledger td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:baseline}
+.ledger thead th{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);letter-spacing:.02em}
+.ledger td.n{font-family:var(--mono);font-size:15px;white-space:nowrap}
+.ledger tr.hl td,.ledger tr.hl th{background:var(--acc-soft)}
+.ledger td.n.win{color:var(--acc);font-weight:500}
+.bars{margin-top:10px}
+.brow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.brow .lab{font-size:14px;line-height:1.45}
+.brow .lab small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.5}
+.track{position:relative;height:56px}
+.axis0{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.bar{position:absolute;height:20px;display:flex;align-items:center}
+.bar span{position:absolute;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.bar.a{top:5px;background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px);border:1px solid var(--mute)}
+.bar.b{top:31px;background:var(--acc)}
+.legend{display:flex;gap:18px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:8px 0 2px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.legend .la{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px);border:1px solid var(--mute)}
+.legend .lb{background:var(--acc)}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,36px);margin-top:10px}
+.stat3>div{border-top:3px double var(--ink);padding-top:12px}
+.stat3 .q{font-size:15px;line-height:1.6;margin-bottom:10px;color:var(--ink2)}
+.pair{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.pair div{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.pair b{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:46px;line-height:1;color:var(--ink)}
+.pair .best b{color:var(--acc)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.seg button{border:1px solid var(--ink);padding:5px 12px;font-family:var(--mono);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.slider{padding:12px 0;border-top:1px solid var(--rule)}
+.slider label{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.5}
+.slider output{font-family:var(--mono);font-size:15px;color:var(--acc);white-space:nowrap}
+.slider input{width:100%;accent-color:var(--acc);margin-top:8px}
+.slider .hint{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.result{border:1px solid var(--ink);background:var(--card);padding:clamp(16px,2.4vw,26px);position:sticky;top:72px}
+.result .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.result .grid div{border-top:1px solid var(--rule);padding-top:8px}
+.result .grid b{display:block;font-family:var(--mono);font-size:20px;font-weight:500}
+.result .big{border-top:2px solid var(--ink);margin-top:16px;padding-top:12px}
+.result .big b{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(40px,5vw,58px);line-height:1.05}
+.result .big b.neg{color:var(--acc)}
+.need{margin-top:14px}
+.need .ln{display:grid;grid-template-columns:96px minmax(0,1fr) 74px;gap:8px;align-items:center;font-family:var(--mono);font-size:12.5px;margin:6px 0}
+.need .tr{height:10px;background:var(--paper2);position:relative}
+.need .fl{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.need .fl.ok{background:var(--ok)}
+.odds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:start}
+
+/* operations */
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px)}
+.math{font-family:var(--mono);font-size:13px;background:var(--paper2);padding:10px 12px;margin:10px 0;line-height:1.7}
+
+/* guardrails */
+.meter{margin:18px 0 6px}
+.mtrack{position:relative;height:34px;display:flex}
+.meter{margin-top:40px}
+.gate.g1 em{transform:translateX(calc(-100% + 1px))}.gate.g2 em{transform:none}
+.mtrack div{height:100%}
+.z1{background:rgba(163,49,29,.75)}.z2{background:rgba(154,106,18,.55)}.z3{background:rgba(47,107,58,.6)}
+.mticks{position:relative;height:56px;font-family:var(--mono);font-size:12px}
+.mticks>span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.45}
+.mticks>span b{display:block;font-size:15px;font-weight:500}
+.gate{position:absolute;top:-6px;height:46px;border-left:2px dashed var(--ink)}
+.gate em{position:absolute;top:-22px;left:-1px;transform:translateX(-50%);font-family:var(--mono);font-style:normal;font-size:12px;white-space:nowrap;background:var(--paper);padding:0 4px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;margin-top:6px}
+.zones div{border-top:4px solid;padding-top:8px;font-size:14px;line-height:1.65}
+.zones .a{border-color:rgba(163,49,29,.75)}.zones .b{border-color:rgba(154,106,18,.55)}.zones .c{border-color:rgba(47,107,58,.6)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:8px}
+.steps>div{padding:14px 14px 14px 0;border-right:1px solid var(--rule)}
+.steps>div:last-child{border-right:0}
+.steps .when{font-family:var(--mono);font-size:12.5px;color:var(--acc)}
+.steps h4{font-size:17px;line-height:1.45;margin:4px 0 6px}
+html.en .steps h4{font-family:var(--disp);font-weight:700}
+.steps ul{margin-left:1.1em;font-size:14.5px}.steps li{margin:5px 0}
+table.five{width:100%;border-collapse:collapse;font-size:14.5px}
+.five th,.five td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.five th{font-family:var(--mono);font-size:12.5px;font-weight:500;border-bottom:1px solid var(--ink)}
+.five td:last-child{font-family:var(--mono);font-size:13px;color:var(--acc)}
+
+/* coach */
+.dark{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,34px);margin:8px 0 26px}
+.dark h3{font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin-bottom:8px}
+html.en .dark h3{font-family:var(--disp);font-weight:700}
+.dark .who{font-family:var(--mono);font-size:12.5px;color:#e9a08f;letter-spacing:.03em;margin-bottom:10px}
+.dark p{color:#e8e3d8}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.prices div{border:1px solid #5b574f;padding:12px 10px;text-align:center;font-size:13.5px;line-height:1.5;color:#d9d3c7}
+.prices b{display:block;font-family:var(--disp);font-size:28px;font-weight:700;color:var(--paper)}
+a.cta{display:inline-block;background:var(--acc);color:#fff;padding:9px 16px;text-decoration:none;margin:6px 8px 6px 0;font-family:var(--mono);font-size:13.5px}
+a.cta.ghost{background:none;border:1px solid var(--paper)}
+.dark code{font-family:var(--mono);background:var(--paper);color:var(--ink);padding:2px 9px;letter-spacing:.04em}
+.dark button{font:12.5px var(--mono);border:1px solid var(--paper);color:var(--paper);padding:3px 10px}
+.dark .disc{color:#bdb6a8}
+.dark .gloss2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:16px;font-size:13.5px;color:#d9d3c7}
+.dark .gloss2 b{font-family:var(--mono);font-weight:500;color:var(--paper)}
+.first{border:2px solid var(--acc);padding:clamp(18px,2.6vw,28px);margin:8px 0 30px;background:var(--card)}
+.first .label{color:var(--acc)}
+.first h3{font-size:clamp(21px,2.4vw,27px);line-height:1.45;margin:6px 0 8px}
+html.en .first h3{font-family:var(--disp);font-weight:700}
+.fc .v{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;margin-bottom:4px}
+.fc .ok{color:var(--ok)}.fc .fix{color:var(--acc)}.fc .unk{color:var(--amber)}
+.fc ul{margin-left:1.1em;font-size:14.5px}.fc li{margin:8px 0}
+ol.sources{margin:10px 0 0 1.3em;columns:2;column-gap:40px;font-size:13.5px;line-height:1.7}
+ol.sources li{break-inside:avoid;margin:0 0 8px}
+ol.sources a{color:var(--ink2)}
+
+/* page end */
+a.next{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:44px;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-decoration:none}
+a.next .label{display:block}
+a.next .t{font-weight:900;font-size:clamp(19px,2.2vw,25px);line-height:1.35}
+html.en a.next .t{font-family:var(--disp);font-weight:700}
+a.next .arr{font-family:var(--disp);font-size:34px;color:var(--acc)}
+a.next:hover .t{color:var(--acc)}
+.invite{margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.invite a{color:var(--acc);font-family:var(--mono);font-size:13px}
+
+/* folio + toc */
+footer.folio{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,48px);font-family:var(--mono);font-size:12.5px}
+footer.folio button{border:1px solid var(--ink);padding:4px 14px}
+footer.folio button:disabled{opacity:.3;cursor:default}
+#fo em{font-family:var(--disp);font-style:italic;font-size:17px;color:var(--acc)}
+#toc{position:fixed;inset:0;z-index:40;background:rgba(22,21,19,.96);color:var(--paper);overflow:auto;padding:clamp(24px,6vw,70px) clamp(16px,4vw,48px)}
+#toc[hidden]{display:none}
+#toc .in{max-width:760px;margin:0 auto}
+#toc .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #57534c;padding-bottom:12px}
+#toc h2{font-family:var(--disp);font-weight:400;font-style:italic;font-size:26px}
+#toc .x{border:1px solid var(--paper);color:var(--paper);padding:4px 12px;font-family:var(--mono);font-size:12.5px}
+#toc ol{list-style:none}
+#toc a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #3d3a35;text-decoration:none;align-items:baseline}
+#toc a .n{font-family:var(--disp);font-style:italic;color:#e9a08f;font-size:22px}
+#toc a .t{font-size:19px;line-height:1.4}
+#toc a .p{font-family:var(--mono);font-size:12px;color:#bdb6a8}
+#toc a[aria-current="page"] .t{color:#e9a08f}
+
+@media (max-width:900px){
+ .head,.cover,.cols,.cols.three,.calc,.odds,.tl,.gloss,.stat3{grid-template-columns:minmax(0,1fr)}
+ .coverlines{border-left:0;padding-left:0;margin-top:8px}
+ .gloss{gap:0}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps>div:nth-child(2){border-right:0}
+ .prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .result{position:static}
+ ol.sources{columns:1}
+ .zones{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:620px){
+ header.run{grid-template-columns:auto 1fr auto;gap:8px;padding:8px 12px}
+ .run .mid{display:none}
+ .mast{font-size:18px}
+ .hide-m{display:none}
+ .only-m{display:inline}
+ .run .right{gap:6px}
+ .run .right button{padding:3px 8px}
+ .pill{padding:4px 9px}
+ .cover-top{flex-direction:column;align-items:flex-start;gap:6px}
+ .brow{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .steps>div{border-right:0;border-bottom:1px solid var(--rule)}
+ .crow{grid-template-columns:40px minmax(0,1fr)}
+ .crow .c{grid-column:2}
+ .dark .gloss2{grid-template-columns:minmax(0,1fr)}
+ .result .grid b{font-size:18px}
+ .five{font-size:13.5px}
+ figure.draw svg{min-width:600px}
+ .swipe{display:block}
+ .mticks{height:100px}
+ .mticks>span.lo{top:50px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip><span data-l="zh">跳到內容</span><span data-l="en">Skip to content</span></a>
+<header class="run" id="runhead">
+ <a class="mast" href="#1" data-go="0">The Paddle <i>Review</i></a>
+ <span class="mid"><span data-l="zh">2026 年 12 月 · 場館經營特刊</span><span data-l="en">December 2026 · Venue Edition</span></span>
+ <span class="right">
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc">≡<span class="hide-m"> <span data-l="zh">目錄</span><span data-l="en">Contents</span></span></button>
+  <button id="langBtn" data-al-zh="切換為英文" data-al-en="Switch to Chinese">中/EN</button>
+  <a class="pill" href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh"><span class="hide-m">預約教練課</span><span class="only-m">預約課程</span></span><span data-l="en"><span class="hide-m">Book a lesson</span><span class="only-m">Book</span></span></a>
+ </span>
+ <span id="prog"></span>
+</header>
+
+<main id="main">
+<!-- ===== 01 COVER -->
+<section class="page" id="p1" aria-labelledby="h1">
+ <div class="issue"><span data-l="zh">2026 年 12 月 · 場館經營特刊 · 公開版案例</span><span data-l="en">December 2026 · Venue Edition · A public case study</span></div>
+ <div class="bigmast" aria-hidden="true">The Paddle <i>Review</i></div>
+ <div class="cover">
+  <div>
+   <div class="cover-top">
+    <div class="big17" aria-hidden="true">17</div>
+    <h1 id="h1" tabindex="-1"><span data-l="zh">林口的第 17 面球場</span><span data-l="en">The 17th Court in Linkou</span></h1>
+   </div>
+   <p class="sub"><span data-l="zh">林口 1.6 公里內已經有 16 面室內匹克球場。一間打算再蓋 2 面匹克球、1 面 Padel 的新館，要怎麼算帳、怎麼經營、什麼時候該停損？</span><span data-l="en">There are already 16 indoor pickleball courts within 1.6 km in Linkou. How should a new club with two pickleball courts and one padel court do its sums, run its schedule, and decide when to cut its losses?</span></p>
+   <p class="lede"><span data-l="zh">這期改寫自一份真實的合資評估，出資人的私人資訊都已拿掉，留下的是任何想開館的人都用得上的東西：一本帳、一個可以自己改數字的試算器、三道門檻和兩條停損線。每個數字不是附上出處，就是標明「本刊試算」，讓你知道哪些是事實、哪些是假設。</span><span data-l="en">This issue is adapted from a real co-investment review, with every private detail about the investors removed. What remains is useful to anyone thinking of opening a club: a ledger, a calculator you can change yourself, three gates and two stop-loss lines. Every number either carries a source or is marked “Our model”, so you can tell facts from assumptions.</span></p>
+   <div class="codecard">
+    <span><span data-l="zh">Six Zero 官方商城結帳輸入</span><span data-l="en">At the Six Zero official store, enter</span></span><code>NINJA</code>
+    <button data-copy="NINJA"><span data-l="zh">複製折扣碼</span><span data-l="en">Copy code</span></button>
+    <a class="lk" href="https://www.sixzeropickleball.com/NINJA" target="_blank" rel="noopener"><span data-l="zh">官方商城 ↗</span><span data-l="en">Official store ↗</span></a>
+    <p class="disc"><span data-l="zh">揭露：Coach Ninja 是 Six Zero 官方品牌大使，透過此連結或折扣碼購買可能為其帶來推薦回饋。折扣碼享 10% 折扣；連結不會自動套用折扣碼，請於結帳時輸入。</span><span data-l="en">Disclosure: Coach Ninja is an official Six Zero brand ambassador and may earn a referral benefit from purchases via this link or code. The code gives 10% off; the link does not apply it automatically, so enter it at checkout.</span></p>
+   </div>
+  </div>
+  <nav class="coverlines" aria-labelledby="clh">
+   <span class="label" id="clh"><span data-l="zh">本期內容</span><span data-l="en">In this issue</span></span>
+   <a class="cl" href="#2" data-go="1"><span class="n">i</span><h3><span data-l="zh">市場：16 面的擁擠</span><span data-l="en">The market: sixteen courts and counting</span></h3><p><span data-l="zh">只多一間匹克球館，沒有差異。p.2</span><span data-l="en">One more pickleball hall is no difference at all. p.2</span></p></a>
+   <a class="cl" href="#3" data-go="2"><span class="n">ii</span><h3><span data-l="zh">Padel：唯一的差異，也是最大的變數</span><span data-l="en">Padel: the only edge, and the biggest unknown</span></h3><p><span data-l="zh">規格、挑高、誰會來打。p.3</span><span data-l="en">Specs, ceiling height, who will play. p.3</span></p></a>
+   <a class="cl" href="#4" data-go="3"><span class="n">iii</span><h3><span data-l="zh">帳本：為什麼 2＋1 比 1＋1 穩</span><span data-l="en">The ledger: why 2+1 beats 1+1</span></h3><p><span data-l="zh">三種情境，兩種配置。p.4</span><span data-l="en">Three scenarios, two layouts. p.4</span></p></a>
+   <a class="cl" href="#5" data-go="4"><span class="n">iv</span><h3><span data-l="zh">試算器：自己改數字，看幾年回本</span><span data-l="en">Calculator: change the numbers, see the payback</span></h3><p><span data-l="zh">以及 3 年回本的真實機率。p.5</span><span data-l="en">Plus the real odds of a three-year payback. p.5</span></p></a>
+   <a class="cl" href="#6" data-go="5"><span class="n">v</span><h3><span data-l="zh">經營：熱門時段賣活動，冷門時段排課</span><span data-l="en">Operations: sell events at peak, classes off-peak</span></h3><p><span data-l="zh">臨打、聯賽、企業包場與法規。p.6</span><span data-l="en">Open play, leagues, corporate bookings, rules. p.6</span></p></a>
+   <a class="cl" href="#7" data-go="6"><span class="n">vi</span><h3><span data-l="zh">護欄：簽約前三道門檻，開幕後兩條停損線</span><span data-l="en">Guardrails: three gates, two stop-loss lines</span></h3><p><span data-l="zh">還有每月只盯的五個數字。p.7</span><span data-l="en">And the five numbers to watch each month. p.7</span></p></a>
+  </nav>
+ </div>
+ <div class="gloss">
+  <div><b>Padel</b><span data-l="zh">一種有玻璃牆、可打反彈球的雙打球拍運動，場地 10×20 公尺。台灣也譯作「配鬪球」。</span><span data-l="en">A doubles racket sport played inside glass walls, where balls may be played off the wall. The court is 10 × 20 m.</span></div>
+  <div><b><span data-l="zh">尖峰使用率</span><span data-l="en">Peak utilization</span></b><span data-l="zh">平日 18–22 點加週末 08–22 點，每面場每月約 200 小時裡賣出的比例（本刊定義）。</span><span data-l="en">The share of roughly 200 peak hours per court per month (weekday 6–10 pm plus weekends 8 am–10 pm) that is sold. Our definition.</span></div>
+  <div><b>FIP</b><span data-l="zh">International Padel Federation，國際 Padel 總會，訂定場地與規則。</span><span data-l="en">International Padel Federation, which sets the court and playing rules.</span></div>
+  <div><b>USAP</b><span data-l="zh">USA Pickleball，美國匹克球協會，訂定規則手冊與場地尺寸建議。</span><span data-l="en">USA Pickleball, the national governing body, which publishes the rulebook and court-size guidance.</span></div>
+ </div>
+ <a class="next" href="#2" data-go="1"><span><span class="label"><span data-l="zh">下一頁 · p.2</span><span data-l="en">Next · p.2</span></span><span class="t"><span data-l="zh">市場：林口已經有 16 面場</span><span data-l="en">The market: Linkou already has 16 courts</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 02 MARKET -->
+<section class="page" id="p2" aria-labelledby="h2">
+ <div class="head">
+  <h2 class="h" id="h2" tabindex="-1"><span class="rn">i.</span><span data-l="zh">只多一間匹克球館，沒有差異</span><span data-l="en">One More Pickleball Hall Is No Difference</span></h2>
+  <p class="deck"><span data-l="zh">先猜一題，再看名單。新館若只賣匹克球場租，就是在 16 面場旁邊比價格。</span><span data-l="en">Guess first, then read the list. A new club that only rents pickleball courts is competing on price beside sixteen others.</span></p>
+ </div>
+ <div class="cols">
+  <div>
+   <div class="quiz" data-quiz="market">
+    <p class="q"><span data-l="zh">林口 1.6 公里內，已經有幾面室內匹克球場？</span><span data-l="en">How many indoor pickleball courts are already within 1.6 km in Linkou?</span></p>
+    <div class="opts" role="group">
+     <button aria-pressed="false" data-ans="0">A · 5</button><button aria-pressed="false" data-ans="0">B · 10</button><button aria-pressed="false" data-ans="1">C · 16</button>
+    </div>
+    <div class="reveal" aria-live="polite" hidden><span data-l="zh"><b>16 面。</b>新館蓋好後，只會是第 17、18 面。光靠匹克球，沒有差異。</span><span data-l="en"><b>Sixteen.</b> A new club would add courts 17 and 18. Pickleball alone is no point of difference.</span></div>
+   </div>
+   <p class="pull" style="margin:28px 0 0"><span data-l="zh">新館要賣的不是「一面場」，而是「今晚有人陪你打」。</span><span data-l="en">A new club should not sell “a court”. It should sell “someone to play with tonight”.</span><small><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></small></p>
+  </div>
+  <div>
+   <div class="courtlist" role="list">
+    <div class="crow" role="listitem"><span class="k">4</span><span><b>PKL The Pickling Club</b><br><span class="m"><span data-l="zh">文化北路二段 · 2026 年 10 月開幕 · 預約制</span><span data-l="en">Wenhua N. Rd. Sec. 2 · opened Oct 2026 · bookings only</span></span></span><span class="c"><span data-l="zh">私人館</span><span data-l="en">Private</span></span></div>
+    <div class="crow" role="listitem"><span class="k">4</span><span><b><span data-l="zh">林口國小</span><span data-l="en">Linkou Elementary School</span></b><br><span class="m"><span data-l="zh">校園場地</span><span data-l="en">School facility</span></span></span><span class="c"><span data-l="zh">公有</span><span data-l="en">Public</span></span></div>
+    <div class="crow" role="listitem"><span class="k">3</span><span><b><span data-l="zh">OIN 匹克基地 林口場</span><span data-l="en">OIN Pickle Base, Linkou</span></b><br><span class="m"><span data-l="zh">室內私人館</span><span data-l="en">Indoor private club</span></span></span><span class="c"><span data-l="zh">私人館</span><span data-l="en">Private</span></span></div>
+    <div class="crow" role="listitem"><span class="k">2</span><span><b><span data-l="zh">林口國民運動中心</span><span data-l="en">Linkou Sports Center</span></b><br><span class="m"><span data-l="zh">公辦民營</span><span data-l="en">Publicly owned, privately run</span></span></span><span class="c"><span data-l="zh">公有</span><span data-l="en">Public</span></span></div>
+    <div class="crow" role="listitem"><span class="k">2</span><span><b><span data-l="zh">瘋匹克 PICKLEFUN</span><span data-l="en">PICKLEFUN</span></b><br><span class="m"><span data-l="zh">林口交流道旁，2025 年開幕</span><span data-l="en">By the Linkou interchange, opened 2025</span></span></span><span class="c"><span data-l="zh">私人館</span><span data-l="en">Private</span></span></div>
+    <div class="crow" role="listitem"><span class="k">1</span><span><b><span data-l="zh">包廂式運動館</span><span data-l="en">A private-room sports hall</span></b><br><span class="m"><span data-l="zh">單面包場</span><span data-l="en">Single court, private hire</span></span></span><span class="c"><span data-l="zh">私人館</span><span data-l="en">Private</span></span></div>
+   </div>
+   <div class="total"><span><span data-l="zh">合計</span><span data-l="en">Total</span></span><b>16</b></div>
+   <p class="src"><span data-l="zh">資料：</span><span data-l="en">Sources: </span><a href="https://pickletown.app/" target="_blank" rel="noopener">PickleTown</a><span data-l="zh"> 林口場地列表（2026 年 12 月查詢）、</span><span data-l="en"> Linkou court list (checked Dec 2026); </span><a href="https://thepicklingclub.com/" target="_blank" rel="noopener"><span data-l="zh">PKL 官網</span><span data-l="en">PKL website</span></a><span data-l="zh">、</span><span data-l="en">; </span><a href="https://github.com/wutiger555/picklemaster-tw/pull/52" target="_blank" rel="noopener"><span data-l="zh">Picklemaster 球場更新</span><span data-l="en">Picklemaster court update</span></a><span data-l="zh">、</span><span data-l="en">; </span><a href="https://picklepi.blog/2025/11/25/picklefun-%E7%98%8B%E5%8C%B9%E5%85%8B%E5%A0%B4%E9%A4%A8%E9%96%8B%E5%B9%95%EF%BC%9A%E4%BD%8D%E6%96%BC%E6%9E%97%E5%8F%A3%E7%9A%84%E5%85%A8%E6%96%B0%E5%8C%B9%E5%85%8B%E7%90%83%E9%81%8B%E5%8B%95%E7%A9%BA/" target="_blank" rel="noopener">PicklePi</a><span data-l="zh">（PICKLEFUN）。</span><span data-l="en"> (PICKLEFUN).</span></p>
+  </div>
+ </div>
+ <div class="price">
+  <table>
+   <caption class="label" style="text-align:left;padding:10px 0 4px"><span data-l="zh">每小時場租，拿來對照（2026 年）</span><span data-l="en">Hourly court rates for comparison (2026)</span></caption>
+   <thead><tr><th scope="col"><span data-l="zh">場館</span><span data-l="en">Venue</span></th><th scope="col"><span data-l="zh">離峰</span><span data-l="en">Off-peak</span></th><th scope="col"><span data-l="zh">尖峰</span><span data-l="en">Peak</span></th><th scope="col"><span data-l="zh">出處</span><span data-l="en">Source</span></th></tr></thead>
+   <tbody>
+    <tr><td>PKL<span data-l="zh">（林口）</span><span data-l="en"> (Linkou)</span></td><td class="n">NT$850</td><td class="n">NT$1,150</td><td><span data-l="zh">官網標價 NT$850 起（Picklemaster 查證）；尖峰價為球友開箱貼文所載</span><span data-l="en">Website lists from NT$850 (per Picklemaster); peak rate from a player’s review post</span></td></tr>
+    <tr><td><span data-l="zh">樓下匹克球俱樂部（北投）</span><span data-l="en">Downstairs Pickleball Club (Beitou)</span></td><td class="n">NT$880</td><td class="n">NT$1,200</td><td><span data-l="zh">食尚玩家，2026 年 6 月</span><span data-l="en">Supertaste, Jun 2026</span></td></tr>
+    <tr class="us"><td><span data-l="zh">本案假設</span><span data-l="en">This case’s assumption</span></td><td class="n">NT$900</td><td class="n">NT$1,200</td><td><span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></td></tr>
+   </tbody>
+  </table>
+  <p class="src"><a href="https://www.threads.com/@andy032493/post/De92BBPEotQ" target="_blank" rel="noopener"><span data-l="zh">球友 Threads 開箱 PKL</span><span data-l="en">Player review of PKL on Threads</span></a> · <a href="https://supertaste.tvbs.com.tw/pack/359992" target="_blank" rel="noopener"><span data-l="zh">食尚玩家：雙北熱門匹克球場</span><span data-l="en">Supertaste: popular courts in Taipei</span></a></p>
+  <p class="deck" style="margin-top:12px;font-size:15.5px"><span data-l="zh">試算假設的尖峰價，比隔壁新館公告的還高一點。價格不是武器，所以後面幾頁都在談「賣什麼」。</span><span data-l="en">The model’s peak price is a little above what the newest neighbor charges. Price is not the weapon here, which is why the rest of this issue is about what to sell.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+ </div>
+ <a class="next" href="#3" data-go="2"><span><span class="label"><span data-l="zh">下一頁 · p.3</span><span data-l="en">Next · p.3</span></span><span class="t"><span data-l="zh">Padel：唯一的差異，也是最大的變數</span><span data-l="en">Padel: the only edge, and the biggest unknown</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+ <p class="invite"><span data-l="zh">新館的第一批熟客，多半來自課程和臨打。想先把自己的球打穩？</span><span data-l="en">A new club’s first regulars usually come from classes and open play. Want to sharpen your own game first?</span> <a href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">雙北小班課 ↗</span><span data-l="en">Small-group lessons in Taipei ↗</span></a></p>
+</section>
+
+<!-- ===== 03 PADEL -->
+<section class="page" id="p3" aria-labelledby="h3">
+ <div class="head">
+  <h2 class="h" id="h3" tabindex="-1"><span class="rn">ii.</span><span data-l="zh">Padel：唯一的差異，也是最大的變數</span><span data-l="en">Padel: The Only Edge, and the Biggest Unknown</span></h2>
+  <p class="deck"><span data-l="zh">Padel 是這間館和其他匹克球館唯一不一樣的地方。但它不是在搶現有的客人，而是在創造一個台灣還很小的市場。</span><span data-l="en">Padel is the one thing that sets this club apart. But it does not take players from anyone; it has to build a market that is still tiny in Taiwan.</span></p>
+ </div>
+ <div class="feature">
+  <h3><span data-l="zh">場地少，不代表打的人多</span><span data-l="en">Few courts does not mean many players</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></h3>
+  <div class="cols">
+   <div>
+    <h4><span data-l="zh">機會</span><span data-l="en">THE OPPORTUNITY</span></h4>
+    <ul>
+     <li><span data-l="zh">台灣場地極少：輔仁大學那座被校方和協會稱為全台首座 Padel 場。</span><span data-l="en">Courts are rare: the one at Fu Jen Catholic University is described by the school and the association as Taiwan’s first.</span></li>
+     <li><span data-l="zh">一樣是雙打、搶網前，匹克球的學員容易轉過來試。</span><span data-l="en">It is also a doubles game won at the net, so pickleball students are natural first triers.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></li>
+     <li><span data-l="zh">ASML 林口廠預計約 2,000 名員工，可以談企業團建。</span><span data-l="en">ASML’s Linkou site is expected to employ about 2,000 people, a natural target for corporate team events.</span></li>
+    </ul>
+    <p class="src"><a href="https://www.headsports.com.tw/blog/posts/padel" target="_blank" rel="noopener">HEAD Sports Taiwan</a><span data-l="zh">（2026 年 1 月）· </span><span data-l="en"> (Jan 2026) · </span><a href="https://tw.stock.yahoo.com/news/asml-055815215.html" target="_blank" rel="noopener"><span data-l="zh">Yahoo 股市（2023 年 8 月）</span><span data-l="en">Yahoo Finance TW (Aug 2023)</span></a></p>
+   </div>
+   <div>
+    <h4><span data-l="zh">風險</span><span data-l="en">THE RISK</span></h4>
+    <ul>
+     <li><span data-l="zh">室內淨高：FIP 規則最低 6 公尺、新建場館建議 8 公尺。又合法又夠高的廠房不多。</span><span data-l="en">Indoor clear height: the FIP minimum is 6 m, with 8 m suggested for new facilities. Few legal buildings are that tall.</span></li>
+     <li><span data-l="zh">一場要湊齊四個會打的人；台灣幾乎沒有 Padel 教練，要自己培養。</span><span data-l="en">Every game needs four people who can play, and Taiwan has almost no padel coaches, so the club must train its own.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></li>
+     <li><span data-l="zh">它是整間館最貴的一面：建置約 369 萬，每月自己要負擔約 8.1 萬。</span><span data-l="en">It is the most expensive court in the building: about NT$3.69M to build and about NT$81k a month to carry.</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></li>
+    </ul>
+    <p class="src"><a href="https://www.lta.org.uk/490bb5/siteassets/compete/padel/file/rules-of-padel.pdf" target="_blank" rel="noopener"><span data-l="zh">FIP 規則（LTA 轉載）</span><span data-l="en">FIP rules (via the LTA)</span></a> · <a href="https://www.lta.org.uk/4ad2a4/siteassets/play/padel/file/lta-padel-court-guidance.pdf" target="_blank" rel="noopener"><span data-l="zh">LTA 場地指引</span><span data-l="en">LTA court guidance</span></a></p>
+   </div>
+  </div>
+ </div>
+
+ <figure class="draw"><div class="sc">
+  <svg viewBox="0 0 640 250" role="img" data-al-zh="Padel 場與匹克球場的平面比較，同一比例尺" data-al-en="Padel court and pickleball court footprints at the same scale">
+   <!-- scale 12 px per metre -->
+   <g transform="translate(20,40)">
+    <rect x="0" y="0" width="240" height="120" fill="none" stroke="#161513" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="120" stroke="#A3311D" stroke-width="5"/>
+    <line x1="240" y1="0" x2="240" y2="120" stroke="#A3311D" stroke-width="5"/>
+    <line x1="120" y1="-6" x2="120" y2="126" stroke="#161513" stroke-width="2"/>
+    <line x1="36.6" y1="0" x2="36.6" y2="120" stroke="#161513" stroke-width=".8"/>
+    <line x1="203.4" y1="0" x2="203.4" y2="120" stroke="#161513" stroke-width=".8"/>
+    <line x1="36.6" y1="60" x2="203.4" y2="60" stroke="#161513" stroke-width=".8"/>
+    <text x="0" y="-12" data-l="zh">PADEL · 20 × 10 m（牆內）</text><text x="0" y="-12" data-l="en">PADEL · 20 × 10 m inside the walls</text>
+    <text x="0" y="142" class="mut" data-l="zh">紅色：兩端玻璃牆</text><text x="0" y="142" class="mut" data-l="en">Red: glass end walls</text>
+   </g>
+   <g transform="translate(330,45)">
+    <rect x="0" y="0" width="219.5" height="109.7" fill="none" stroke="#6E675D" stroke-width="1" stroke-dasharray="4 4"/>
+    <rect x="29.3" y="18.3" width="160.9" height="73.2" fill="none" stroke="#161513" stroke-width="1.5"/>
+    <rect x="84.1" y="18.3" width="51.2" height="73.2" fill="#A3311D" fill-opacity=".14" stroke="none"/>
+    <line x1="109.7" y1="12" x2="109.7" y2="97.5" stroke="#161513" stroke-width="2"/>
+    <line x1="84.1" y1="18.3" x2="84.1" y2="91.5" stroke="#A3311D" stroke-width="1.2"/>
+    <line x1="135.3" y1="18.3" x2="135.3" y2="91.5" stroke="#A3311D" stroke-width="1.2"/>
+    <line x1="29.3" y1="54.9" x2="84.1" y2="54.9" stroke="#161513" stroke-width=".8"/>
+    <line x1="135.3" y1="54.9" x2="190.2" y2="54.9" stroke="#161513" stroke-width=".8"/>
+    <text x="0" y="-17" data-l="zh">匹克球 · 13.4 × 6.1 m（20 × 44 呎）</text><text x="0" y="-17" data-l="en">PICKLEBALL · 44 × 20 ft (13.4 × 6.1 m)</text>
+    <text x="0" y="128" class="mut" data-l="zh">虛線：最小場地面積 18.3 × 9.1 m</text><text x="0" y="128" class="mut" data-l="en">Dashed: minimum playing surface 60 × 30 ft</text>
+    <text x="0" y="146" class="acc" data-l="zh">紅底：廚房區，網兩側各 7 呎</text><text x="0" y="146" class="acc" data-l="en">Red tint: kitchen, 7 ft each side</text>
+   </g>
+   <text x="20" y="236" class="mut" data-l="zh">同一比例尺（1 m = 12 px）· 示意圖，非施工圖</text><text x="20" y="236" class="mut" data-l="en">Same scale (1 m = 12 px) · schematic, not a construction drawing</text>
+  </svg></div>
+  <p class="swipe label"><span data-l="zh">← 左右滑動看全圖 →</span><span data-l="en">← Swipe to see the whole drawing →</span></p>
+  <figcaption><span data-l="zh">一面 Padel 場的牆內面積約 200 平方公尺，比一面匹克球場含緩衝區的最小面積（約 167 平方公尺）還大。尺寸：FIP 規則；USA Pickleball 規則手冊。</span><span data-l="en">One padel court covers about 200 m² inside its walls, more than a pickleball court’s minimum playing surface including run-off (about 167 m²). Dimensions: FIP rules; USA Pickleball rulebook.</span> <a class="lk" href="https://usapickleball.org/what-is-pickleball/court-diagram/outdoor-court-construction" target="_blank" rel="noopener">USA Pickleball ↗</a></figcaption>
+ </figure>
+
+ <figure class="draw"><div class="sc">
+  <svg viewBox="0 0 640 200" role="img" data-al-zh="室內淨高示意：FIP 最低 6 公尺，新建建議 8 公尺" data-al-en="Indoor clear height: FIP minimum 6 m, 8 m suggested for new facilities">
+   <!-- 17 px per metre vertical; floor y=170 -->
+   <line x1="40" y1="170" x2="600" y2="170" stroke="#161513" stroke-width="1.5"/>
+   <line x1="40" y1="68" x2="600" y2="68" stroke="#6E675D" stroke-dasharray="5 4"/>
+   <line x1="40" y1="34" x2="600" y2="34" stroke="#A3311D" stroke-width="1.5"/>
+   <line x1="320" y1="155" x2="320" y2="170" stroke="#161513" stroke-width="2"/>
+   <path d="M120 150 Q 320 -2 520 150" fill="none" stroke="#161513" stroke-width="1.2" stroke-dasharray="2 3"/>
+   <circle cx="520" cy="150" r="4" fill="#161513"/>
+   <text x="44" y="62" class="mut" data-l="zh">6 m · FIP 最低淨高（燈具、樑都要在這條線以上）</text><text x="44" y="62" class="mut" data-l="en">6 m · FIP minimum clear height (lights and beams must sit above it)</text>
+   <text x="44" y="28" class="acc" data-l="zh">8 m · FIP 建議新建場館的淨高</text><text x="44" y="28" class="acc" data-l="en">8 m · FIP suggestion for new facilities</text>
+   <text x="44" y="190" class="mut" data-l="zh">側面示意，不按比例；虛線為挑高球軌跡</text><text x="44" y="190" class="mut" data-l="en">Side view, not to scale; dotted line is a lob</text>
+  </svg></div>
+  <p class="swipe label"><span data-l="zh">← 左右滑動看全圖 →</span><span data-l="en">← Swipe to see the whole drawing →</span></p>
+  <figcaption><span data-l="zh">找廠房時看的是「最低的那根樑或燈」離地多高，不是屋頂多高。只有 Padel 區需要這個高度。</span><span data-l="en">When viewing a building, measure from the floor to the lowest beam or light, not to the roof. Only the padel zone needs this height.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></figcaption>
+ </figure>
+
+ <div class="cols" style="margin-top:20px">
+  <div class="block">
+   <h3><span data-l="zh">先降低新手門檻</span><span data-l="en">Lower the bar for beginners</span></h3>
+   <p><span data-l="zh">香港 Padel+ 讓第一次訂場的人免費上 20～30 分鐘基礎教學。也可以開「單人報名」的新手場，由館方湊滿四個人，球拍和球免費借。</span><span data-l="en">Padel+ in Hong Kong gives first-time bookers a free 20–30 minute intro session. A club can also run single-entry beginner games where staff make up the four, with free paddle and ball hire.</span></p>
+   <p class="src"><a href="https://www.timeout.com/hong-kong/sport-and-fitness/padel" target="_blank" rel="noopener">Time Out Hong Kong ↗</a></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">至少培養 1～2 位 Padel 教練</span><span data-l="en">Train one or two padel coaches</span></h3>
+   <p><span data-l="zh">可以找有網球底子的教練去受訓。教練是 Padel 能不能留住客人的關鍵，也是開幕前最難補的一塊。</span><span data-l="en">Coaches with a tennis background are the obvious candidates. Coaching decides whether padel keeps its players, and it is the hardest gap to fill before opening.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+  </div>
+ </div>
+ <a class="next" href="#4" data-go="3"><span><span class="label"><span data-l="zh">下一頁 · p.4</span><span data-l="en">Next · p.4</span></span><span class="t"><span data-l="zh">帳本：為什麼 2＋1 比 1＋1 穩</span><span data-l="en">The ledger: why 2+1 beats 1+1</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 04 LEDGER -->
+<section class="page" id="p4" aria-labelledby="h4">
+ <div class="head">
+  <h2 class="h" id="h4" tabindex="-1"><span class="rn">iii.</span><span data-l="zh">多一面匹克球，就不用把寶全押在 Padel</span><span data-l="en">A Second Pickleball Court Means Not Betting Everything on Padel</span></h2>
+  <p class="deck"><span data-l="zh">原案是 1 面 Padel＋1 面匹克球。改成 2 面匹克球後，建置多花約 135 萬，但最壞情況虧得一樣，基準情況每月多賺約 6 萬。</span><span data-l="en">The original plan was one padel and one pickleball court. Adding a second pickleball court costs about NT$1.35M more to build, loses no more in the worst case, and earns about NT$60k more a month in the base case.</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></p>
+ </div>
+ <table class="ledger">
+  <thead><tr><th scope="col"></th><th scope="col"><span data-l="zh">1 Padel＋1 匹克球</span><span data-l="en">1 padel + 1 pickleball</span></th><th scope="col"><span data-l="zh">1 Padel＋2 匹克球</span><span data-l="en">1 padel + 2 pickleball</span></th></tr></thead>
+  <tbody>
+   <tr><th scope="row"><span data-l="zh">需要面積</span><span data-l="en">Floor area</span></th><td class="n"><span data-l="zh">約 155 坪</span><span data-l="en">~512 m²</span></td><td class="n"><span data-l="zh">約 205 坪</span><span data-l="en">~678 m²</span></td></tr>
+   <tr><th scope="row"><span data-l="zh">建置費</span><span data-l="en">Build cost</span></th><td class="n"><span data-l="zh">約 744 萬</span><span data-l="en">~NT$7.44M</span></td><td class="n"><span data-l="zh">約 879 萬</span><span data-l="en">~NT$8.79M</span></td></tr>
+   <tr><th scope="row"><span data-l="zh">開館要準備的現金</span><span data-l="en">Cash needed to open</span></th><td class="n"><span data-l="zh">約 923 萬</span><span data-l="en">~NT$9.23M</span></td><td class="n"><span data-l="zh">約 1,103 萬</span><span data-l="en">~NT$11.03M</span></td></tr>
+   <tr class="hl"><th scope="row"><span data-l="zh">基準：每月淨賺</span><span data-l="en">Base case: monthly profit</span></th><td class="n"><span data-l="zh">約 7.6 萬</span><span data-l="en">~NT$76k</span></td><td class="n win"><span data-l="zh">約 13.7 萬</span><span data-l="en">~NT$137k</span></td></tr>
+   <tr class="hl"><th scope="row"><span data-l="zh">基準：幾年回本</span><span data-l="en">Base case: payback</span></th><td class="n"><span data-l="zh">約 8.2 年</span><span data-l="en">~8.2 years</span></td><td class="n win"><span data-l="zh">約 5.4 年</span><span data-l="en">~5.4 years</span></td></tr>
+  </tbody>
+ </table>
+ <p class="src"><span data-l="zh">開館要準備的現金＝建置費＋兩個月押金＋半年固定開銷的預備金。坪：1 坪約 3.3 平方公尺。全部為本刊試算，假設見本頁底部；拿到真實租金和報價要重算。</span><span data-l="en">Cash needed = build cost + two months’ deposit + six months of fixed costs as a reserve. All figures are our model; assumptions are listed at the foot of this page and must be redone with real rents and quotes.</span></p>
+
+ <h3 class="label" style="margin-top:34px;font-size:12.5px"><span data-l="zh">三種情境：每月淨賺（萬元）</span><span data-l="en">Three scenarios: monthly profit (NT$k)</span></h3>
+ <div class="legend"><span><i class="la"></i><span data-l="zh">1 Padel＋1 匹克球</span><span data-l="en">1 padel + 1 pickleball</span></span><span><i class="lb"></i><span data-l="zh">1 Padel＋2 匹克球</span><span data-l="en">1 padel + 2 pickleball</span></span></div>
+ <div class="bars" id="bars"></div>
+ <p class="src"><span data-l="zh">百分比是尖峰使用率（匹克球・Padel），每坪是每月租金。</span><span data-l="en">Percentages are peak utilization (pickleball · padel); rent is per ping per month.</span></p>
+
+ <h3 class="label" style="margin-top:34px;font-size:12.5px"><span data-l="zh">為什麼比較穩：打平門檻</span><span data-l="en">Why it is steadier: break-even thresholds</span></h3>
+ <div class="stat3">
+  <div><p class="q"><span data-l="zh">Padel 完全沒人租時，匹克球尖峰要租出多少才打平？</span><span data-l="en">If nobody rents the padel court, what pickleball peak utilization breaks even?</span></p><div class="pair"><div><b>92%</b>1+1</div><div class="best"><b>64%</b>2+1</div></div></div>
+  <div><p class="q"><span data-l="zh">匹克球照基準 55% 時，Padel 尖峰要租出多少才打平？</span><span data-l="en">With pickleball at the base-case 55%, what padel peak utilization breaks even?</span></p><div class="pair"><div><b>23%</b>1+1</div><div class="best"><b>10%</b>2+1</div></div></div>
+  <div><p class="q"><span data-l="zh">第二面匹克球要付得起自己多出來的成本（每月約 6.3 萬），尖峰只要租出</span><span data-l="en">For the second pickleball court to cover its own extra cost (about NT$63k a month), its peak utilization only needs to reach</span></p><div class="pair"><div class="best"><b>23%</b><span data-l="zh">建置多花約 135 萬</span><span data-l="en">about NT$1.35M more to build</span></div></div></div>
+ </div>
+ <p class="pull"><span data-l="zh">人事、合法化、大廳和 Padel 場，不管開幾面都要付。第二面匹克球多花的錢不多，卻讓整間館不用只靠 Padel 撐場。</span><span data-l="en">Staff, permits, the lobby and the padel court cost the same however many courts you open. The second pickleball court adds little cost and stops the whole club depending on padel.</span><small><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></small></p>
+
+ <details class="block" style="border-top:1px solid var(--ink)">
+  <summary class="label" style="cursor:pointer"><span data-l="zh">試算假設（點開）</span><span data-l="en">Model assumptions (open)</span></summary>
+  <ul style="font-size:14.5px;margin-top:10px">
+   <li><span data-l="zh">場租（含稅）：匹克球尖峰 1,200／離峰 900 元；Padel 尖峰 2,000／離峰 1,600 元，每面每小時。</span><span data-l="en">Court rates (tax incl.): pickleball NT$1,200 peak / NT$900 off-peak; padel NT$2,000 / NT$1,600, per court-hour.</span></li>
+   <li><span data-l="zh">可賣時數：每面每月尖峰 200、離峰 220 小時；第二面匹克球的使用率以第一面的 80% 計。</span><span data-l="en">Bookable hours: 200 peak and 220 off-peak per court per month; the second pickleball court fills at 80% of the first.</span></li>
+   <li><span data-l="zh">收入扣 5% 營業稅、2.5% 金流手續費，加約 3% 租拍和飲料的淨收入。</span><span data-l="en">Revenue less 5% VAT and a 2.5% payment fee, plus about 3% net from paddle hire and drinks.</span></li>
+   <li><span data-l="zh">建置：Padel 場組 4 萬歐元（匯率 36、運費關稅安裝加 35%）＋地坪 25 萬；匹克球每面 35 萬；裝修每坪 2 萬；大廳、合法化與開幕費共 180 萬。</span><span data-l="en">Build: padel court kit €40,000 (at 36 TWD/EUR, plus 35% for freight, duty and install) + NT$250k slab; NT$350k per pickleball court; fit-out NT$20k per ping; lobby, permits and launch NT$1.8M.</span></li>
+   <li><span data-l="zh">每月開銷：租金×坪數、水電每坪 250 元、人事 7 萬（兩面匹克球 7.5 萬）、保險系統清潔維修 2.5 萬起、場地翻新準備金。</span><span data-l="en">Monthly costs: rent × area, utilities NT$250 per ping, staff NT$70k (NT$75k with two pickleball courts), insurance/systems/cleaning/maintenance from NT$25k, and a surface-replacement reserve.</span></li>
+  </ul>
+ </details>
+ <a class="next" href="#5" data-go="4"><span><span class="label"><span data-l="zh">下一頁 · p.5</span><span data-l="en">Next · p.5</span></span><span class="t"><span data-l="zh">試算器：自己改數字，看幾年回本</span><span data-l="en">Calculator: change the numbers, see the payback</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 05 CALCULATOR -->
+<section class="page" id="p5" aria-labelledby="h5">
+ <div class="head">
+  <h2 class="h" id="h5" tabindex="-1"><span class="rn">iv.</span><span data-l="zh">自己改數字，看幾年回本</span><span data-l="en">Change the Numbers, See the Payback</span></h2>
+  <p class="deck"><span data-l="zh">用和帳本同一套公式。先按一個情境，再拉滑桿。離峰使用率會跟著尖峰自動估算（匹克球為尖峰的 27%、Padel 為 20%）。</span><span data-l="en">Same formulas as the ledger. Pick a scenario, then move the sliders. Off-peak utilization follows peak automatically (27% of peak for pickleball, 20% for padel).</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></p>
+ </div>
+ <div class="calc">
+  <div>
+   <div class="label" id="cfgL"><span data-l="zh">配置</span><span data-l="en">Layout</span></div>
+   <div class="seg" role="group" aria-labelledby="cfgL">
+    <button data-cfg="A" aria-pressed="false"><span data-l="zh">1 Padel＋1 匹克球</span><span data-l="en">1 padel + 1 pickleball</span></button>
+    <button data-cfg="B" aria-pressed="true"><span data-l="zh">1 Padel＋2 匹克球</span><span data-l="en">1 padel + 2 pickleball</span></button>
+   </div>
+   <div class="label" id="preL"><span data-l="zh">情境</span><span data-l="en">Scenario</span></div>
+   <div class="seg" role="group" aria-labelledby="preL">
+    <button data-pre="p" aria-pressed="false"><span data-l="zh">悲觀</span><span data-l="en">Pessimistic</span></button>
+    <button data-pre="b" aria-pressed="true"><span data-l="zh">基準</span><span data-l="en">Base</span></button>
+    <button data-pre="o" aria-pressed="false"><span data-l="zh">樂觀</span><span data-l="en">Optimistic</span></button>
+   </div>
+   <div class="slider"><label for="sPb"><span><span data-l="zh">匹克球尖峰使用率</span><span data-l="en">Pickleball peak utilization</span></span><output id="oPb" for="sPb"></output></label><input id="sPb" type="range" min="10" max="95" step="1"><span class="hint"><span data-l="zh">林口已有 16 面場，請誠實估</span><span data-l="en">Sixteen courts nearby: estimate honestly</span></span></div>
+   <div class="slider"><label for="sPd"><span><span data-l="zh">Padel 尖峰使用率</span><span data-l="en">Padel peak utilization</span></span><output id="oPd" for="sPd"></output></label><input id="sPd" type="range" min="0" max="90" step="1"><span class="hint"><span data-l="zh">停損線：6 個月 20%、12 個月 30%</span><span data-l="en">Stop-loss lines: 20% at 6 months, 30% at 12</span></span></div>
+   <div class="slider"><label for="sRent"><span><span data-l="zh">每坪月租金</span><span data-l="en">Rent per ping per month</span></span><output id="oRent" for="sRent"></output></label><input id="sRent" type="range" min="500" max="1200" step="25"><span class="hint"><span data-l="zh">合法作運動場使用的廠房通常較貴</span><span data-l="en">Buildings legally usable as a sports venue usually cost more</span></span></div>
+  </div>
+  <div class="result" aria-live="polite" id="result"></div>
+ </div>
+
+ <div class="odds">
+  <div class="quiz" data-quiz="odds">
+   <p class="q"><span data-l="zh">照這套假設，2＋1 新案在 3 年內回本的機率大概多少？</span><span data-l="en">On these assumptions, what are the odds that the 2+1 club pays back within three years?</span></p>
+   <div class="opts" role="group"><button aria-pressed="false" data-ans="0">A · 30%</button><button aria-pressed="false" data-ans="0">B · 10%</button><button aria-pressed="false" data-ans="1">C · 1%</button></div>
+   <div class="reveal" aria-live="polite" hidden><span data-l="zh"><b>約 1% 以下。</b>在每個假設的合理範圍內隨機抽樣（使用率、租金、建置超支 −5%～+30%、開幕爬坡期），模擬 20 萬次：2＋1 三年內回本約 0.4%～1%，1＋1 幾乎是 0。拉長到 5 年：2＋1 約 30%，1＋1 約 13%。</span><span data-l="en"><b>About 1% or less.</b> Sampling every assumption across a plausible range (utilization, rent, build overrun of −5% to +30%, an opening ramp-up), 200,000 runs give the 2+1 club a 0.4–1% chance of paying back in three years, and the 1+1 club almost none. Over five years: about 30% for 2+1 and 13% for 1+1.</span> <span class="ours"><span data-l="zh">本刊模擬</span><span data-l="en">Our simulation</span></span></div>
+  </div>
+  <div class="block" style="padding-top:14px">
+   <h3><span data-l="zh">要 3 年回本，得做到其中一件</span><span data-l="en">A three-year payback needs one of these</span></h3>
+   <ul>
+    <li><span data-l="zh">Padel 尖峰租出約 78%（含開幕爬坡期）</span><span data-l="en">Padel peak utilization of about 78% (including the ramp-up)</span></li>
+    <li><span data-l="zh">兩邊都比基準好 1.37 倍（匹克球約 75%、Padel 約 55%）</span><span data-l="en">Both sides 1.37 times the base case (pickleball ~75%, padel ~55%)</span></li>
+    <li><span data-l="zh">建置費壓到約 327 萬（少六成多）</span><span data-l="en">A build cost of about NT$3.27M (over 60% less)</span></li>
+   </ul>
+   <p style="margin-top:10px"><span data-l="zh">真正卡住的是建置費，不是使用率。這些機率是照假設範圍模擬出來的，不是真實世界的統計。</span><span data-l="en">What really blocks a fast payback is the build cost, not utilization. These odds come from simulating the assumption ranges; they are not real-world statistics.</span> <span class="ours"><span data-l="zh">本刊模擬</span><span data-l="en">Our simulation</span></span></p>
+  </div>
+ </div>
+ <a class="next" href="#6" data-go="5"><span><span class="label"><span data-l="zh">下一頁 · p.6</span><span data-l="en">Next · p.6</span></span><span class="t"><span data-l="zh">經營：熱門時段賣活動，冷門時段排課</span><span data-l="en">Operations: sell events at peak, classes off-peak</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 06 OPERATIONS -->
+<section class="page" id="p6" aria-labelledby="h6">
+ <div class="head">
+  <h2 class="h" id="h6" tabindex="-1"><span class="rn">v.</span><span data-l="zh">熱門時段賣活動，冷門時段排課程</span><span data-l="en">Sell Events at Peak, Fill Off-Peak with Classes</span></h2>
+  <p class="deck"><span data-l="zh">做成「林口唯一能打 Padel 的球友俱樂部」，不要經營成又一間租場館。場租是基本收入，獲利靠熱門時段的活動和冷門時段的課程。</span><span data-l="en">Run it as Linkou’s only players’ club with padel, not as yet another court-rental hall. Court hire is the base; profit comes from events at peak and classes off-peak.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+ </div>
+ <div class="tl">
+  <div class="block">
+   <h3><span data-l="zh">熱門時段：平日晚上、週末</span><span data-l="en">Peak: weekday evenings and weekends</span></h3>
+   <ul>
+    <li><span data-l="zh"><b>一面固定開分級臨打。</b>散客最常卡在湊不齊四個人；收費可參考北投市民運動中心零打每場 200～300 元。</span><span data-l="en"><b>Keep one court on graded open play.</b> Drop-in players most often struggle to find a four; Beitou Sports Center charges NT$200–300 per drop-in session.</span></li>
+    <li><span data-l="zh"><b>每週一個固定聯賽夜，</b>讓同一批人每週回來。</span><span data-l="en"><b>One fixed league night a week,</b> so the same people come back every week.</span></li>
+    <li><span data-l="zh"><b>另一面留給包場和教練課。</b></span><span data-l="en"><b>Keep the other court for private hire and coaching.</b></span></li>
+   </ul>
+   <div class="math"><span data-l="zh">每人 300 元 × 8 人 ÷ 1.5 小時 ＝ 每小時約 1,600 元<br>比單純租場的 1,200 元多三成</span><span data-l="en">NT$300 × 8 players ÷ 1.5 hours = about NT$1,600 per hour<br>about 30% more than renting the court at NT$1,200</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></div>
+   <p class="src"><a href="https://grass.camp/find/new-taipei/pickleball" target="_blank" rel="noopener">GRASS</a> · <a href="https://www.marieclaire.com.tw/lifestyle/news/96488" target="_blank" rel="noopener"><span data-l="zh">美麗佳人（2026 年 10 月）</span><span data-l="en">Marie Claire TW (Oct 2026)</span></a></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">冷門時段：平日白天</span><span data-l="en">Off-peak: weekday daytime</span></h3>
+   <ul>
+    <li><span data-l="zh"><b>熟齡場和分級課，加上早鳥價。</b>三重 PGC 平日上午 10 點前、假日上午 8 點前入場，場地費折 200 元。</span><span data-l="en"><b>Seniors’ sessions and graded classes, with early-bird pricing.</b> PGC in Sanchong takes NT$200 off court fees before 10 am on weekdays and 8 am at weekends.</span></li>
+    <li><span data-l="zh"><b>放學後開兒少班。</b></span><span data-l="en"><b>Junior classes after school.</b></span></li>
+    <li><span data-l="zh"><b>主動找企業福委會。</b>ASML、長庚、華亞科技園區都在附近；內湖 PicklePickle 就在科技園區旁，主要服務園區員工和住戶，也接團建包場。</span><span data-l="en"><b>Approach staff-welfare committees.</b> ASML, Chang Gung and Hwa Ya Technology Park are nearby; PicklePickle in Neihu sits beside a tech park and serves its employees and residents, including team-building hires.</span></li>
+   </ul>
+   <p class="src"><a href="https://supertaste.tvbs.com.tw/pack/359992" target="_blank" rel="noopener"><span data-l="zh">食尚玩家（2026 年 6 月）</span><span data-l="en">Supertaste (Jun 2026)</span></a> · <a href="https://www.marieclaire.com.tw/lifestyle/news/96488" target="_blank" rel="noopener"><span data-l="zh">美麗佳人</span><span data-l="en">Marie Claire TW</span></a> · <a href="https://tw.stock.yahoo.com/news/asml-055815215.html" target="_blank" rel="noopener"><span data-l="zh">Yahoo 股市</span><span data-l="en">Yahoo Finance TW</span></a></p>
+  </div>
+ </div>
+ <p class="pull"><span data-l="zh">兩面匹克球尖峰使用率每多 10 個百分點，每月多賺約 5 萬；Padel 每多 10 個百分點，多約 4.5 萬。</span><span data-l="en">Every 10 extra points of peak utilization on the two pickleball courts adds about NT$50k a month; on padel, about NT$45k.</span><small><span data-l="zh">本刊試算 · 2＋1 配置</span><span data-l="en">Our model · 2+1 layout</span></small></p>
+ <div class="cols three">
+  <div class="block">
+   <h3><span data-l="zh">冷門時段不派人</span><span data-l="en">No staff off-peak</span></h3>
+   <p><span data-l="zh">用線上預約加門禁。台中享動球館全天 24 小時無人化，球友線上預約、付款後自行進場。人力集中在晚上和週末辦活動。</span><span data-l="en">Use online booking and door access. Xiangdong in Taichung runs unstaffed 24 hours a day: players book, pay and let themselves in. Put staff on evening and weekend events.</span></p>
+   <p class="src"><a href="https://www.ctee.com.tw/news/20260518700910-431207" target="_blank" rel="noopener"><span data-l="zh">工商時報（2026 年 5 月）</span><span data-l="en">Commercial Times (May 2026)</span></a></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">賣會員或套票前，先查規定</span><span data-l="en">Check the rules before selling packages</span></h3>
+   <p><span data-l="zh">限本人使用的會員證，和不限本人的日票、月票、年票，適用不同的定型化契約規定。預收超過 5,000 元的費用，要為 50% 的金額做履約保障（銀行信託、銀行保證或價金保管）。</span><span data-l="en">Memberships for named holders and transferable day, month or year passes fall under different standard-contract rules. Prepayments over NT$5,000 need a performance guarantee for 50% of the amount (bank trust, bank guarantee or escrow).</span></p>
+   <p class="src"><a href="https://industry.sports.gov.taipei/consumer/?T=21" target="_blank" rel="noopener"><span data-l="zh">臺北市體育局 QA</span><span data-l="en">Taipei Sports Dept. Q&amp;A</span></a> · <a href="https://ws.moe.edu.tw/001/Upload/3/relfile/9411/89545/fcf417a9-b936-4345-a5fe-b2945db3eabe.pdf" target="_blank" rel="noopener"><span data-l="zh">教育部 Q&amp;A</span><span data-l="en">Ministry of Education Q&amp;A</span></a></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">廠房的三個小地雷</span><span data-l="en">Three small traps in a factory hall</span></h3>
+   <ul>
+    <li><span data-l="zh"><b>防砂：</b>Padel 草皮的細砂會被鞋子帶到匹克球場，讓地面變滑。分開動線、放刮砂地墊。</span><span data-l="en"><b>Sand:</b> grit from the padel turf travels on shoes and makes pickleball floors slippery. Separate the routes and lay scraper mats.</span></li>
+    <li><span data-l="zh"><b>吸音：</b>鐵皮廠房回音大，要裝吸音材料、場間掛隔球網。</span><span data-l="en"><b>Noise:</b> steel halls echo; add acoustic panels and divider nets.</span></li>
+    <li><span data-l="zh"><b>除濕：</b>林口台地多霧、濕氣重，要除濕排風、地面防反潮。</span><span data-l="en"><b>Damp:</b> the Linkou plateau is foggy and humid, so plan dehumidifiers, ventilation and a damp-proof floor.</span></li>
+   </ul>
+   <p class="src"><a href="https://www.setn.com/news/1218592" target="_blank" rel="noopener"><span data-l="zh">三立新聞網引述不動產業者（2020 年）</span><span data-l="en">SETN, quoting a property analyst (2020)</span></a> · <span data-l="zh">其餘為本刊觀點</span><span data-l="en">the rest is our view</span></p>
+  </div>
+ </div>
+ <a class="next" href="#7" data-go="6"><span><span class="label"><span data-l="zh">下一頁 · p.7</span><span data-l="en">Next · p.7</span></span><span class="t"><span data-l="zh">護欄：簽約前三道門檻，開幕後兩條停損線</span><span data-l="en">Guardrails: three gates, two stop-loss lines</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+ <p class="invite"><span data-l="zh">分級臨打和聯賽靠的是穩定的球友程度。想知道自己在哪一級？</span><span data-l="en">Graded open play and leagues depend on knowing everyone’s level. Want to know yours?</span> <a href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">預約一堂評估課 ↗</span><span data-l="en">Book a lesson ↗</span></a></p>
+</section>
+
+<!-- ===== 07 GUARDRAILS -->
+<section class="page" id="p7" aria-labelledby="h7">
+ <div class="head">
+  <h2 class="h" id="h7" tabindex="-1"><span class="rn">vi.</span><span data-l="zh">簽約前三道門檻，開幕後兩條停損線</span><span data-l="en">Three Gates Before Signing, Two Stop-Loss Lines After Opening</span></h2>
+  <p class="deck"><span data-l="zh">最貴的錯誤，是在證明有人要打之前就簽了十年租約。所以先驗證，再簽約；開幕後替 Padel 事先畫好停損線。</span><span data-l="en">The costliest mistake is signing a ten-year lease before proving anyone will play. Validate first, sign second, and draw padel’s stop-loss lines before opening day.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+ </div>
+
+ <h3 class="label" style="font-size:12.5px"><span data-l="zh">Padel 熱門時段要租出多少，才划得來？</span><span data-l="en">How much padel peak time must sell to be worth it?</span></h3>
+ <div class="meter" role="img" aria-labelledby="meterDesc">
+  <div class="mtrack"><div class="z1" style="width:36%"></div><div class="z2" style="width:28%"></div><div class="z3" style="width:36%"></div><span class="gate g1" style="left:40%"><em><span data-l="zh">6 個月 · 20%</span><span data-l="en">Month 6 · 20%</span></em></span><span class="gate g2" style="left:60%"><em><span data-l="zh">12 個月 · 30%</span><span data-l="en">Month 12 · 30%</span></em></span></div>
+  <div class="mticks">
+   <span style="left:0%;transform:none">0%</span>
+   <span style="left:36%"><b>18%</b><span data-l="zh">付得起開銷</span><span data-l="en">covers costs</span></span>
+   <span style="left:64%"><b>32%</b><span data-l="zh">5 年回本</span><span data-l="en">5-yr payback</span></span>
+   <span class="lo" style="left:82%"><b>41%</b><span data-l="zh">3 年回本</span><span data-l="en">3-yr payback</span></span>
+  </div>
+  <p id="meterDesc" class="src"><span data-l="zh">刻度 0–50%。Padel 這一面每月自己要負擔約 8.1 萬（75 坪租金、水電與翻新準備金），建置費約 369 萬。</span><span data-l="en">Scale 0–50%. The padel court alone carries about NT$81k a month (rent and utilities for 75 ping plus a resurfacing reserve) and costs about NT$3.69M to build.</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></p>
+ </div>
+ <div class="zones">
+  <div class="a"><span data-l="zh"><b>紅區：</b>連自己的開銷都付不起。</span><span data-l="en"><b>Red:</b> cannot even cover its own costs.</span></div>
+  <div class="b"><span data-l="zh"><b>黃區：</b>有賺，但收不回建置費。</span><span data-l="en"><b>Amber:</b> profitable, but never earns back the build cost.</span></div>
+  <div class="c"><span data-l="zh"><b>綠區：</b>5 年內回本。</span><span data-l="en"><b>Green:</b> pays back within five years.</span></div>
+ </div>
+
+ <h3 class="label" style="margin-top:36px;font-size:12.5px"><span data-l="zh">從開幕前 90 天到開幕後一年</span><span data-l="en">From 90 days before opening to a year after</span></h3>
+ <div class="steps">
+  <div><div class="when"><span data-l="zh">開幕前 90 天</span><span data-l="en">90 days out</span></div><h4><span data-l="zh">簽租約之前要過</span><span data-l="en">Before signing the lease</span></h4>
+   <ul><li><span data-l="zh">付費體驗 40 人，其中 20 人三週內自費回訪，一半以上不是既有的學員</span><span data-l="en">40 paid trial players, 20 of whom come back and pay again within three weeks, more than half of them not existing students</span></li><li><span data-l="zh">創始會員 80～100 人，款項做履約保障</span><span data-l="en">80–100 founding members, with their money under a performance guarantee</span></li><li><span data-l="zh">確認可合法作運動場使用，租約 10 年以上</span><span data-l="en">Confirm the building can legally be used as a sports venue, on a lease of 10+ years</span></li></ul></div>
+  <div><div class="when"><span data-l="zh">開幕 0～6 個月</span><span data-l="en">Months 0–6</span></div><h4><span data-l="zh">臨打、聯賽、新手 Padel 場</span><span data-l="en">Open play, leagues, beginner padel</span></h4><ul><li><span data-l="zh">每週固定節目表，先養熟客</span><span data-l="en">A fixed weekly programme to build regulars</span></li></ul></div>
+  <div><div class="when"><span data-l="zh">開幕滿 6 個月</span><span data-l="en">Month 6</span></div><h4><span data-l="zh">關卡一</span><span data-l="en">Gate one</span></h4><ul><li><span data-l="zh">Padel 熱門時段低於 20% → 停損</span><span data-l="en">Padel peak below 20% → stop</span></li></ul></div>
+  <div><div class="when"><span data-l="zh">開幕滿 12 個月</span><span data-l="en">Month 12</span></div><h4><span data-l="zh">關卡二</span><span data-l="en">Gate two</span></h4><ul><li><span data-l="zh">Padel 熱門時段低於 30% → 拆掉 Padel，那 75 坪改成 1～2 面匹克球</span><span data-l="en">Padel peak below 30% → remove the padel court and turn its 75 ping into one or two pickleball courts</span></li></ul></div>
+ </div>
+ <p class="src"><span data-l="zh">門檻數字是本刊建議值，合資人可以討論後再定案。若付費體驗的人大多是原本的學員，只代表同一群人再付一次錢。</span><span data-l="en">The thresholds are our suggestions for partners to agree on. If most paid trial players are existing students, it only shows the same people paying again.</span></p>
+
+ <figure class="draw"><div class="sc">
+  <svg viewBox="0 0 640 290" role="img" data-al-zh="廠房配置示意：入口休息區、兩面匹克球、刮砂地墊、Padel 區" data-al-en="Hall layout sketch: entrance and lounge, two pickleball courts, scraper mat, padel zone">
+   <rect x="10" y="20" width="620" height="230" fill="none" stroke="#161513" stroke-width="2"/>
+   <rect x="10" y="20" width="120" height="230" fill="#161513" fill-opacity=".05" stroke="#161513"/>
+   <text x="22" y="50" data-l="zh">入口・櫃台</text><text x="22" y="50" data-l="en">Entrance, desk</text>
+   <text x="22" y="70" data-l="zh">休息區</text><text x="22" y="70" data-l="en">Lounge</text>
+   <text x="22" y="100" class="mut" data-l="zh">坐著看得到</text><text x="22" y="100" class="mut" data-l="en">Sees all</text>
+   <text x="22" y="116" class="mut" data-l="zh">三面場</text><text x="22" y="116" class="mut" data-l="en">three courts</text>
+   <line x1="10" y1="235" x2="40" y2="235" stroke="#A3311D" stroke-width="3"/>
+   <rect x="145" y="30" width="200" height="100" fill="none" stroke="#161513"/>
+   <rect x="145" y="140" width="200" height="100" fill="none" stroke="#161513"/>
+   <line x1="245" y1="30" x2="245" y2="130" stroke="#161513" stroke-width="1.5"/>
+   <line x1="245" y1="140" x2="245" y2="240" stroke="#161513" stroke-width="1.5"/>
+   <line x1="145" y1="135" x2="345" y2="135" stroke="#6E675D" stroke-dasharray="3 3"/>
+   <text x="155" y="50" data-l="zh">匹克球 1</text><text x="155" y="50" data-l="en">Pickleball 1</text>
+   <text x="155" y="160" data-l="zh">匹克球 2</text><text x="155" y="160" data-l="en">Pickleball 2</text>
+   <text x="152" y="122" class="mut" data-l="zh">含緩衝 18×9 m</text><text x="152" y="122" class="mut" data-l="en">18 × 9 m</text>
+   <rect x="352" y="30" width="14" height="210" fill="#A3311D" fill-opacity=".25"/>
+   <text x="359" y="270" class="acc" text-anchor="middle" data-l="zh">刮砂地墊</text><text x="359" y="270" class="acc" text-anchor="middle" data-l="en">scraper mat</text>
+   <rect x="375" y="30" width="245" height="210" fill="#A3311D" fill-opacity=".06" stroke="#A3311D" stroke-width="1.5"/>
+   <rect x="392" y="75" width="210" height="120" fill="none" stroke="#161513"/>
+   <line x1="497" y1="75" x2="497" y2="195" stroke="#161513" stroke-width="1.5"/>
+   <text x="388" y="52" data-l="zh">PADEL · 淨高 8 m 的區域</text><text x="388" y="52" data-l="en">PADEL · the 8 m clear-height zone</text>
+   <text x="392" y="220" class="mut" data-l="zh">75 坪 · 停損時改成 1～2 面匹克球</text><text x="392" y="220" class="mut" data-l="en">75 ping · becomes 1–2 pickleball courts if stopped</text>
+   <text x="10" y="284" class="mut" data-l="zh">示意，不按比例</text><text x="10" y="284" class="mut" data-l="en">Sketch, not to scale</text>
+  </svg></div>
+  <p class="swipe label"><span data-l="zh">← 左右滑動看全圖 →</span><span data-l="en">← Swipe to see the whole drawing →</span></p>
+  <figcaption><span data-l="zh">只有 Padel 區需要 8 公尺淨高，所以裝修時就要把那 75 坪規劃成之後改得動的樣子。USA Pickleball 的最小場地面積為 30×60 呎（約 9.1×18.3 m），新建場館建議 34×64 呎（約 10.4×19.5 m）；本案每面以 50 坪估，是照最小面積算。</span><span data-l="en">Only the padel zone needs 8 m of clear height, so fit out those 75 ping to be convertible later. USA Pickleball’s minimum playing surface is 30 × 60 ft (about 9.1 × 18.3 m), with 34 × 64 ft (about 10.4 × 19.5 m) preferred for new builds; this case sizes each court at the minimum.</span></figcaption>
+ </figure>
+
+ <div class="cols" style="margin-top:26px">
+  <div class="block">
+   <h3><span data-l="zh">合資開館：先把規則寫下來，再一起出錢</span><span data-l="en">Co-owners: write the rules down before the money goes in</span></h3>
+   <ul>
+    <li><span data-l="zh">成立公司，寫清楚誰全職、薪水多少、怎麼增資和退出、虧損怎麼分。</span><span data-l="en">Form a company and write down who works full-time, at what salary, how capital calls and exits work, and how losses are shared.</span></li>
+    <li><span data-l="zh">股東自己來打球也付費（可以打折），不占熱門時段。</span><span data-l="en">Owners pay to play too (a discount is fine) and stay off peak slots.</span></li>
+    <li><span data-l="zh">每月只看右邊五個數字，一碰到警戒線就開會。</span><span data-l="en">Watch only the five numbers on the right each month; meet as soon as one crosses its line.</span></li>
+   </ul>
+   <p class="src"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></p>
+  </div>
+  <div class="block">
+   <table class="five">
+    <thead><tr><th scope="col"><span data-l="zh">每月看的數字</span><span data-l="en">Monthly number</span></th><th scope="col"><span data-l="zh">怎麼算</span><span data-l="en">How</span></th><th scope="col"><span data-l="zh">警戒線</span><span data-l="en">Alert line</span></th></tr></thead>
+    <tbody>
+     <tr><td><span data-l="zh">各面場尖峰使用率</span><span data-l="en">Peak utilization per court</span></td><td><span data-l="zh">賣出的尖峰時數 ÷ 約 200 小時</span><span data-l="en">Peak hours sold ÷ about 200</span></td><td><span data-l="zh">匹克球 &lt; 55%；Padel 見關卡</span><span data-l="en">Pickleball &lt; 55%; padel per the gates</span></td></tr>
+     <tr><td><span data-l="zh">Padel 回訪率</span><span data-l="en">Padel return rate</span></td><td><span data-l="zh">30 天內再付費的人 ÷ 當月新客</span><span data-l="en">Paid again within 30 days ÷ new players that month</span></td><td><span data-l="zh">開幕 3 個月後訂</span><span data-l="en">Set at month 3</span></td></tr>
+     <tr><td><span data-l="zh">付費會員數</span><span data-l="en">Paying members</span></td><td><span data-l="zh">當月有效月費會員</span><span data-l="en">Active monthly members</span></td><td><span data-l="zh">開幕 3 個月後訂</span><span data-l="en">Set at month 3</span></td></tr>
+     <tr><td><span data-l="zh">活動和課程收入占比</span><span data-l="en">Events and classes share</span></td><td><span data-l="zh">臨打、聯賽、課程 ÷ 總收入</span><span data-l="en">Open play, leagues, classes ÷ total revenue</span></td><td><span data-l="zh">開幕 3 個月後訂</span><span data-l="en">Set at month 3</span></td></tr>
+     <tr><td><span data-l="zh">現金可撐月數</span><span data-l="en">Months of cash</span></td><td><span data-l="zh">現金 ÷ 每月固定開銷</span><span data-l="en">Cash ÷ monthly fixed costs</span></td><td><span data-l="zh">&lt; 6 個月</span><span data-l="en">&lt; 6 months</span></td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <a class="next" href="#8" data-go="7"><span><span class="label"><span data-l="zh">下一頁 · p.8</span><span data-l="en">Next · p.8</span></span><span class="t"><span data-l="zh">教練角落、本期查證與資料來源</span><span data-l="en">Coach’s Corner, fact-check and sources</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 08 COACH -->
+<section class="page" id="p8" aria-labelledby="h8">
+ <div class="head">
+  <h2 class="h" id="h8" tabindex="-1"><span class="rn">vii.</span><span data-l="zh">開館之前，先把客人教起來</span><span data-l="en">Before You Open, Teach Your First Customers</span></h2>
+  <p class="deck"><span data-l="zh">這期的每一頁都指向同一件事：球館靠的是會回來的人。他們通常是從一堂課、一場臨打開始的。</span><span data-l="en">Every page of this issue points the same way: a club lives on people who come back, and they usually start with one lesson or one open-play night.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+ </div>
+ <div class="first">
+  <span class="label"><span data-l="zh">第一件事 · 本刊建議</span><span data-l="en">The first step · our suggestion</span></span>
+  <h3><span data-l="zh">這個月，先在現有的 Padel 場包一個時段，辦一場收費體驗。</span><span data-l="en">This month, book a slot at an existing padel court and run a paid taster session.</span></h3>
+  <p><span data-l="zh">至少一半名額留給不打匹克球的人，記下三週內有幾個人自己付錢回去再打。這個人數，決定要不要繼續。在簽任何合約、付任何訂金之前，先做這一件事。</span><span data-l="en">Keep at least half the places for people who do not play pickleball, and count how many pay to play again within three weeks. That number decides whether to go on. Do this before signing anything or paying any deposit.</span></p>
+ </div>
+ <div class="dark">
+  <div class="who">NinjaPB Performance Academy · Coach Ninja</div>
+  <h3><span data-l="zh">雙北匹克球教練課</span><span data-l="en">Pickleball coaching in Taipei and New Taipei</span></h3>
+  <p><span data-l="zh">Coach Ninja：NinjaPB Performance Academy 創辦人、RPO Level 1 認證教練、Six Zero 官方品牌大使。每堂 60 分鐘，場地費另計；程度從新手到 DUPR 進階，平日白天、晚上與週末都有時段。</span><span data-l="en">Coach Ninja: founder of NinjaPB Performance Academy, RPO Level 1 certified, official Six Zero brand ambassador. 60 minutes per lesson, court fees extra; beginner to DUPR advanced, weekday daytime and evening or weekends.</span></p>
+  <div class="prices">
+   <div><b>NT$1,400</b><span data-l="zh">一對一 · 每小時</span><span data-l="en">One-to-one · per hour</span></div>
+   <div><b>NT$800</b><span data-l="zh">2 人班 · 每人每堂</span><span data-l="en">2 players · per person</span></div>
+   <div><b>NT$600</b><span data-l="zh">3 人班 · 每人每堂</span><span data-l="en">3 players · per person</span></div>
+   <div><b>NT$500</b><span data-l="zh">4 人班 · 每人每堂（整堂 NT$2,000）</span><span data-l="en">4 players · per person (NT$2,000 a group)</span></div>
+  </div>
+  <p><a class="cta" href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">預約教練課</span><span data-l="en">Book a lesson</span></a><a class="cta ghost" href="https://ig.me/m/ninjapbtw" target="_blank" rel="noopener"><span data-l="zh">IG 私訊 @ninjapbtw</span><span data-l="en">DM @ninjapbtw on Instagram</span></a><a class="cta ghost" href="https://pickleball-ninja.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">戰術手冊</span><span data-l="en">Tactics handbook</span></a></p>
+  <p style="margin-top:8px"><span data-l="zh">Six Zero 官方商城折扣碼</span><span data-l="en">Six Zero official-store code</span> <code>NINJA</code> <button data-copy="NINJA"><span data-l="zh">複製</span><span data-l="en">Copy</span></button> · <a href="https://www.sixzeropickleball.com/NINJA" target="_blank" rel="noopener" style="color:#e9a08f"><span data-l="zh">商城連結</span><span data-l="en">Store link</span></a></p>
+  <p class="disc"><span data-l="zh">揭露：Coach Ninja 是 Six Zero 官方品牌大使，使用折扣碼或連結購買可能為其帶來推薦回饋。折扣碼提供 10% 折扣；推薦連結不會自動套用折扣碼，請於結帳時輸入。課程價格以預約頁為準。</span><span data-l="en">Disclosure: Coach Ninja is an official Six Zero brand ambassador and may earn a referral benefit from purchases via the code or link. The code gives 10% off; the referral link does not apply it automatically, so enter it at checkout. Lesson prices are as on the booking page.</span></p>
+  <div class="gloss2">
+   <div><b>RPO</b> · <span data-l="zh">Racket Professional Organization，國際球拍運動教練認證機構。</span><span data-l="en">Racket Professional Organization, an international coach-certification body.</span></div>
+   <div><b>DUPR</b> · <span data-l="zh">Dynamic Universal Pickleball Rating，以比賽結果計算的匹克球等級分。</span><span data-l="en">Dynamic Universal Pickleball Rating, a rating calculated from match results.</span></div>
+  </div>
+ </div>
+
+ <h3 class="label" style="font-size:12.5px;margin-top:10px"><span data-l="zh">本期查證</span><span data-l="en">This issue’s fact-check</span></h3>
+ <div class="cols three fc">
+  <div class="block"><div class="v ok"><span data-l="zh">已查證</span><span data-l="en">CONFIRMED</span></div><ul>
+   <li><span data-l="zh">林口 1.6 公里內 16 面室內場；PKL 4 面、2026 年 10 月開幕。</span><span data-l="en">16 indoor courts within 1.6 km; PKL has four courts and opened in October 2026.</span></li>
+   <li><span data-l="zh">輔仁大學 Padel 場被稱為全台首座；場地 10×20 公尺。</span><span data-l="en">The Fu Jen court is described as Taiwan’s first; a court is 10 × 20 m.</span></li>
+   <li><span data-l="zh">香港 Padel+ 首次訂場送 20～30 分鐘教學。</span><span data-l="en">Padel+ in Hong Kong gives first bookers a free 20–30 minute intro.</span></li>
+   <li><span data-l="zh">預收超過 5,000 元須做 50% 履約保障。</span><span data-l="en">Prepayments over NT$5,000 need a 50% performance guarantee.</span></li>
+   <li><span data-l="zh">北投零打 200～300 元；三重 PGC 早鳥折 200 元。</span><span data-l="en">Beitou drop-in NT$200–300; PGC early-bird NT$200 off.</span></li>
+  </ul></div>
+  <div class="block"><div class="v fix"><span data-l="zh">已修正</span><span data-l="en">CORRECTED</span></div><ul>
+   <li><span data-l="zh">「Padel 要 8 公尺挑高」→ FIP 規則最低 6 公尺淨高，8 公尺是新建場館的建議值；本刊仍建議以 8 公尺找廠房。</span><span data-l="en">“Padel needs an 8 m ceiling” → the FIP minimum clear height is 6 m; 8 m is the suggestion for new facilities, which we still recommend.</span></li>
+   <li><span data-l="zh">「匹克球場含緩衝約 18×9 公尺」→ 這是 USA Pickleball 的最小面積；新建建議約 19.5×10.4 公尺。</span><span data-l="en">“A pickleball court needs about 18 × 9 m” → that is USA Pickleball’s minimum; about 19.5 × 10.4 m is preferred for new builds.</span></li>
+   <li><span data-l="zh">「台灣 Padel 開放預約常被秒殺」→ 找不到可查的出處，已刪除。</span><span data-l="en">“Taiwan’s padel slots sell out in seconds” → no checkable source, removed.</span></li>
+  </ul></div>
+  <div class="block"><div class="v unk"><span data-l="zh">假設與觀點</span><span data-l="en">ASSUMPTIONS AND VIEWS</span></div><ul>
+   <li><span data-l="zh">建置費、開銷、使用率與回本機率都是本刊試算，不是報價或真實統計。</span><span data-l="en">Build costs, running costs, utilization and payback odds are our model, not quotes or real-world statistics.</span></li>
+   <li><span data-l="zh">「林口潮濕」出自不動產業者的說法；「下雨天場地會滑」是本刊觀點。</span><span data-l="en">“Linkou is damp” comes from a property analyst; slippery floors in wet weather is our view.</span></li>
+   <li><span data-l="zh">PKL 尖峰 1,150 元出自球友開箱貼文，官網只標示 850 元起。</span><span data-l="en">PKL’s NT$1,150 peak rate comes from a player’s post; the website only lists “from NT$850”.</span></li>
+  </ul></div>
+ </div>
+
+ <h3 class="label" style="font-size:12.5px;margin-top:26px"><span data-l="zh">資料來源</span><span data-l="en">Sources</span></h3>
+ <ol class="sources">
+  <li><a href="https://pickletown.app/" target="_blank" rel="noopener">PickleTown<span data-l="zh"> 匹克城</span></a> <span data-l="zh">· 林口場地列表，2026 年 12 月查詢</span><span data-l="en">· Linkou court list, checked Dec 2026</span></li>
+  <li><a href="https://thepicklingclub.com/" target="_blank" rel="noopener">PKL The Pickling Club</a></li>
+  <li><a href="https://github.com/wutiger555/picklemaster-tw/pull/52" target="_blank" rel="noopener">Picklemaster Taiwan</a> <span data-l="zh">· 球場更新（PKL、OIN 林口場）</span><span data-l="en">· court update (PKL, OIN Linkou)</span></li>
+  <li><a href="https://www.threads.com/@andy032493/post/De92BBPEotQ" target="_blank" rel="noopener">Threads @andy032493</a> <span data-l="zh">· PKL 開箱</span><span data-l="en">· PKL review</span></li>
+  <li><a href="https://picklepi.blog/2025/11/25/picklefun-%E7%98%8B%E5%8C%B9%E5%85%8B%E5%A0%B4%E9%A4%A8%E9%96%8B%E5%B9%95%EF%BC%9A%E4%BD%8D%E6%96%BC%E6%9E%97%E5%8F%A3%E7%9A%84%E5%85%A8%E6%96%B0%E5%8C%B9%E5%85%8B%E7%90%83%E9%81%8B%E5%8B%95%E7%A9%BA/" target="_blank" rel="noopener">PicklePi</a> <span data-l="zh">· PICKLEFUN 瘋匹克開幕</span><span data-l="en">· PICKLEFUN opening</span></li>
+  <li><a href="https://supertaste.tvbs.com.tw/pack/359992" target="_blank" rel="noopener"><span data-l="zh">食尚玩家 · 雙北熱門匹克球場（2026 年 6 月）</span><span data-l="en">Supertaste · popular courts in Taipei (Jun 2026)</span></a></li>
+  <li><a href="https://www.marieclaire.com.tw/lifestyle/news/96488" target="_blank" rel="noopener"><span data-l="zh">美麗佳人 · 台北匹克球球場（2026 年 10 月）</span><span data-l="en">Marie Claire TW · Taipei pickleball courts (Oct 2026)</span></a></li>
+  <li><a href="https://grass.camp/find/new-taipei/pickleball" target="_blank" rel="noopener"><span data-l="zh">GRASS · 新北匹克球找伴</span><span data-l="en">GRASS · find players in New Taipei</span></a></li>
+  <li><a href="https://www.headsports.com.tw/blog/posts/padel" target="_blank" rel="noopener"><span data-l="zh">HEAD Sports Taiwan · Padel 介紹（2026 年 1 月）</span><span data-l="en">HEAD Sports Taiwan · padel guide (Jan 2026)</span></a></li>
+  <li><a href="https://www.lta.org.uk/490bb5/siteassets/compete/padel/file/rules-of-padel.pdf" target="_blank" rel="noopener"><span data-l="zh">FIP Padel 規則（LTA 轉載）</span><span data-l="en">FIP Rules of Padel (via the LTA)</span></a></li>
+  <li><a href="https://www.lta.org.uk/4ad2a4/siteassets/play/padel/file/lta-padel-court-guidance.pdf" target="_blank" rel="noopener"><span data-l="zh">LTA · Padel 場地指引</span><span data-l="en">LTA · padel court guidance</span></a></li>
+  <li><a href="https://usapickleball.org/what-is-pickleball/court-diagram/outdoor-court-construction" target="_blank" rel="noopener"><span data-l="zh">USA Pickleball · 場地建造</span><span data-l="en">USA Pickleball · court construction</span></a></li>
+  <li><a href="https://tw.stock.yahoo.com/news/asml-055815215.html" target="_blank" rel="noopener"><span data-l="zh">Yahoo 股市 · ASML 進駐林口（2023 年 8 月）</span><span data-l="en">Yahoo Finance TW · ASML in Linkou (Aug 2023)</span></a></li>
+  <li><a href="https://www.timeout.com/hong-kong/sport-and-fitness/padel" target="_blank" rel="noopener">Time Out Hong Kong · Padel</a></li>
+  <li><a href="https://www.ctee.com.tw/news/20260518700910-431207" target="_blank" rel="noopener"><span data-l="zh">工商時報 · 享動智能館（2026 年 5 月）</span><span data-l="en">Commercial Times · Xiangdong smart venue (May 2026)</span></a></li>
+  <li><a href="https://industry.sports.gov.taipei/consumer/?T=21" target="_blank" rel="noopener"><span data-l="zh">臺北市體育局 · 運動場館消費爭議 QA</span><span data-l="en">Taipei Sports Dept. · consumer dispute Q&amp;A</span></a></li>
+  <li><a href="https://ws.moe.edu.tw/001/Upload/3/relfile/9411/89545/fcf417a9-b936-4345-a5fe-b2945db3eabe.pdf" target="_blank" rel="noopener"><span data-l="zh">教育部 · 健身服務定型化契約 Q&amp;A</span><span data-l="en">Ministry of Education · fitness-service contract Q&amp;A</span></a></li>
+  <li><a href="https://www.setn.com/news/1218592" target="_blank" rel="noopener"><span data-l="zh">三立新聞網 · 林口台地濕氣（2020 年）</span><span data-l="en">SETN · damp on the Linkou plateau (2020)</span></a></li>
+  <li><a href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">NinjaPB 預約頁 · 課程價格</span><span data-l="en">NinjaPB booking page · lesson prices</span></a></li>
+ </ol>
+ <a class="next" href="#1" data-go="0"><span><span class="label"><span data-l="zh">回到封面 · p.1</span><span data-l="en">Back to the cover · p.1</span></span><span class="t"><span data-l="zh">林口的第 17 面球場</span><span data-l="en">The 17th Court in Linkou</span></span></span><span class="arr" aria-hidden="true">↺</span></a>
+</section>
+</main>
+
+<div id="toc" role="dialog" aria-modal="true" aria-labelledby="tocTitle" hidden>
+ <div class="in">
+  <div class="top"><h2 id="tocTitle"><span data-l="zh">目錄</span><span data-l="en">Contents</span></h2><button class="x" id="tocClose"><span data-l="zh">關閉 Esc</span><span data-l="en">Close Esc</span></button></div>
+  <ol id="tocList"></ol>
+ </div>
+</div>
+<footer class="folio" id="folio">
+ <button id="prev" data-al-zh="上一頁" data-al-en="Previous page">←</button>
+ <span id="fo" aria-live="polite"></span>
+ <button id="next" data-al-zh="下一頁" data-al-en="Next page">→</button>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N=8;
+const PAGES=[["封面","Cover"],["市場：16 面的擁擠","The market"],["Padel：唯一的差異","The padel bet"],["帳本：2＋1 為什麼穩","The ledger"],["試算器與勝率","Calculator and odds"],["經營：熱門賣活動","Operations"],["護欄：門檻與停損","Guardrails"],["教練角落與查證","Coach’s Corner"]];
+const TITLE={zh:"The Paddle Review · 場館經營特刊：林口的第 17 面球場",en:"The Paddle Review · Venue Edition: The 17th Court in Linkou"};
+let lang="zh",cur=0,lastFocus=null;
+const L=(z,e)=>lang==="zh"?z:e;
+
+function detectLang(){
+ try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")return q}catch(e){}
+ try{const s=localStorage.getItem("pr-lang");if(s==="en"||s==="zh")return s}catch(e){}
+ const ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"zh"];
+ return ls.some(x=>/^zh/i.test(x))?"zh":"en";
+}
+
+/* ---------- economics model (same as the ledger) ---------- */
+const NET=1-0.05/1.05-0.025+0.03;
+const CFG={A:{pb:1,pd:1},B:{pb:2,pd:1}};
+const area=c=>c.pb*50+c.pd*75+30;
+const capex=c=>c.pd*(40000*36*1.35+250000)+c.pb*350000+area(c)*20000+1800000;
+const opex=(c,rent)=>{const a=area(c);return a*rent+a*250+70000+(c.pb>1?5000:0)+25000+5000*(c.pb-1)+6000*c.pd+3000*c.pb};
+const revenue=(c,pb,pbo,pd,pdo)=>{const eff=1+0.8*(c.pb-1);return (eff*(200*pb*1200+220*pbo*900)+c.pd*(200*pd*2000+220*pdo*1600))*NET};
+const SC={p:{pb:.35,pbo:.08,pd:.20,pdo:.03,rent:900},b:{pb:.55,pbo:.15,pd:.40,pdo:.08,rent:750},o:{pb:.75,pbo:.25,pd:.65,pdo:.15,rent:650}};
+const st={cfg:"B",pre:"b",pb:.55,pbo:.15,pd:.40,pdo:.08,rent:750};
+
+function money(v,signed){ // v in NT$
+ const s=v<0?"−":(signed?"+":"");const a=Math.abs(v);
+ if(lang==="zh"){return s+(a/1e4).toLocaleString("en-US",{maximumFractionDigits:1,minimumFractionDigits:1})+" 萬"}
+ if(a>=1e6)return s+"NT$"+(a/1e6).toFixed(2)+"M";
+ return s+"NT$"+Math.round(a/1e3)+"k";
+}
+function renderCalc(){
+ const c=CFG[st.cfg];const cap=capex(c);const rev=revenue(c,st.pb,st.pbo,st.pd,st.pdo);const ox=opex(c,st.rent);const p=rev-ox;
+ $("#oPb").textContent=Math.round(st.pb*100)+"%";$("#oPd").textContent=Math.round(st.pd*100)+"%";
+ $("#oRent").textContent=(lang==="zh"?"":"NT$")+st.rent.toLocaleString("en-US")+(lang==="zh"?" 元":"");
+ $("#sPb").value=Math.round(st.pb*100);$("#sPd").value=Math.round(st.pd*100);$("#sRent").value=st.rent;
+ const yrs=p>0?cap/p/12:null;
+ const n3=cap/36,n5=cap/60;
+ const w=x=>Math.max(0,Math.min(100,x*100))+"%";
+ $("#result").innerHTML=`
+ <div class="label">${L("試算結果","Result")} · ${st.cfg==="A"?L("1 Padel＋1 匹克球","1 padel + 1 pickleball"):L("1 Padel＋2 匹克球","1 padel + 2 pickleball")}</div>
+ <div class="big"><span class="label">${L("每月淨賺","Monthly profit")}</span><b class="${p<0?"neg":""}">${money(p,true)}</b></div>
+ <div class="grid" style="margin-top:14px">
+  <div><span class="label">${L("每月淨收入","Monthly net revenue")}</span><b>${money(rev)}</b></div>
+  <div><span class="label">${L("每月開銷","Monthly costs")}</span><b>${money(ox)}</b></div>
+  <div><span class="label">${L("建置費","Build cost")}</span><b>${money(cap)}</b></div>
+  <div><span class="label">${L("幾年回本","Payback")}</span><b>${yrs===null?L("不會回本","Never"):(yrs>30?L("超過 30 年","30+ years"):yrs.toFixed(1)+L(" 年"," years"))}</b></div>
+ </div>
+ <div class="need"><span class="label">${L("每月要淨賺多少才能回本","Monthly profit needed to pay back")}</span>
+  <div class="ln"><span>${L("5 年","5 years")}</span><span class="tr"><span class="fl ${p>=n5?"ok":""}" style="width:${w(p/n5)}"></span></span><span>${money(n5)}</span></div>
+  <div class="ln"><span>${L("3 年","3 years")}</span><span class="tr"><span class="fl ${p>=n3?"ok":""}" style="width:${w(p/n3)}"></span></span><span>${money(n3)}</span></div>
+ </div>
+ <p class="src">${L("本刊試算，不含貸款利息與折舊；拿到真實報價要重算。","Our model; excludes loan interest and depreciation. Redo it with real quotes.")}</p>`;
+ $$("[data-cfg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cfg===st.cfg));
+ $$("[data-pre]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pre===st.pre));
+}
+function renderBars(){
+ const rows=[["p","悲觀","Pessimistic","匹克球 35% · Padel 20% · 每坪 900 元","PB 35% · padel 20% · NT$900/ping"],["b","基準","Base","匹克球 55% · Padel 40% · 每坪 750 元","PB 55% · padel 40% · NT$750/ping"],["o","樂觀","Optimistic","匹克球 75% · Padel 65% · 每坪 650 元","PB 75% · padel 65% · NT$650/ping"]];
+ const min=-20,max=50,span=max-min,pos=v=>(v-min)/span*100;
+ const val=(k,s)=>{const c=CFG[k],x=SC[s];return (revenue(c,x.pb,x.pbo,x.pd,x.pdo)-opex(c,x.rent))/1e4};
+ const lab=v=>lang==="zh"?(v>=0?"+":"−")+Math.abs(v).toFixed(1):(v>=0?"+":"−")+Math.round(Math.abs(v)*10)+"k";
+ const bar=(cls,v)=>{const l=v<0?pos(v):pos(0),wd=Math.abs(pos(v)-pos(0));const t=v<0?`right:calc(100% + 6px)`:`left:calc(100% + 6px)`;return `<div class="bar ${cls}" style="left:${l}%;width:${wd}%"><span style="${t}">${lab(v)}</span></div>`};
+ $("#bars").innerHTML=rows.map(r=>`<div class="brow"><div class="lab">${L(r[1],r[2])}<small>${L(r[3],r[4])}</small></div><div class="track"><div class="axis0" style="left:${pos(0)}%"></div>${bar("a",val("A",r[0]))}${bar("b",val("B",r[0]))}</div></div>`).join("");
+}
+
+/* ---------- navigation ---------- */
+const pages=$$(".page");
+function setFolio(){
+ $("#fo").innerHTML=`<em>${String(cur+1).padStart(2,"0")}</em> / 08 · ${L(PAGES[cur][0],PAGES[cur][1])}`;
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===N-1;
+ $("#prog").style.width=((cur+1)/N*100)+"%";
+ $$("#tocList a").forEach((a,i)=>{if(i===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+function show(i,opts){
+ opts=opts||{};i=Math.max(0,Math.min(N-1,i));const changed=i!==cur;cur=i;
+ pages.forEach((p,k)=>p.classList.toggle("on",k===i));
+ setFolio();
+ if(opts.push){try{history.pushState({p:i},"","#"+(i+1))}catch(e){}}
+ if(changed||opts.focus){window.scrollTo(0,0);if(opts.focus!==false){const h=pages[i].querySelector("h1,h2.h");if(h)h.focus({preventScroll:true})}}
+}
+function go(i){if(i<0||i>=N)return;show(i,{push:true,focus:true})}
+window.go=go;
+document.addEventListener("click",e=>{
+ const sk=e.target.closest("[data-skip]");
+ if(sk){e.preventDefault();const h=pages[cur].querySelector("h1,h2.h");if(h)h.focus();return}
+ const g=e.target.closest("[data-go]");
+ if(g){e.preventDefault();closeToc(false);go(+g.dataset.go);return}
+ const cp=e.target.closest("[data-copy]");
+ if(cp){const v=cp.dataset.copy;const done=()=>{const o=cp.innerHTML;cp.textContent=L("已複製","Copied");setTimeout(()=>{cp.innerHTML=o},1400)};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,done)}else{done()}}catch(err){done()}return}
+ const q=e.target.closest(".quiz .opts button");
+ if(q){const box=q.closest(".quiz");box.querySelectorAll(".opts button").forEach(b=>{b.setAttribute("aria-pressed","false");b.classList.remove("right","wrong")});
+  q.setAttribute("aria-pressed","true");q.classList.add(q.dataset.ans==="1"?"right":"wrong");box.querySelector(".reveal").hidden=false;return}
+ const cf=e.target.closest("[data-cfg]");if(cf){st.cfg=cf.dataset.cfg;renderCalc();return}
+ const pr=e.target.closest("[data-pre]");if(pr){Object.assign(st,SC[pr.dataset.pre]);st.pre=pr.dataset.pre;renderCalc();return}
+});
+$("#sPb").addEventListener("input",e=>{st.pb=e.target.value/100;st.pbo=st.pb*0.27;st.pre=null;renderCalc()});
+$("#sPd").addEventListener("input",e=>{st.pd=e.target.value/100;st.pdo=st.pd*0.2;st.pre=null;renderCalc()});
+$("#sRent").addEventListener("input",e=>{st.rent=+e.target.value;st.pre=null;renderCalc()});
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+ if(!$("#toc").hidden){if(e.key==="Escape"){e.preventDefault();closeToc(true)}else if(e.key==="Tab"){trap(e)}return}
+ const t=document.activeElement&&document.activeElement.tagName;if(["INPUT","SELECT","TEXTAREA"].includes(t))return;
+ if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
+});
+window.addEventListener("popstate",()=>{const n=parseInt(location.hash.slice(1));show(n>=1&&n<=N?n-1:0,{focus:true})});
+
+/* ---------- contents dialog ---------- */
+const bg=()=>[$("#main"),$("#runhead"),$("#folio")];
+function renderToc(){
+ $("#tocList").innerHTML=PAGES.map((p,i)=>`<li><a href="#${i+1}" data-go="${i}"><span class="n">${["—","i","ii","iii","iv","v","vi","vii"][i]}</span><span class="t">${L(p[0],p[1])}</span><span class="p">p.${i+1}</span></a></li>`).join("");
+ setFolio();
+}
+function openToc(){lastFocus=document.activeElement;$("#toc").hidden=false;bg().forEach(el=>{el.inert=true;el.setAttribute("aria-hidden","true")});const a=$("#tocList a[aria-current]")||$("#tocList a");a&&a.focus()}
+function closeToc(ret){if($("#toc").hidden)return;$("#toc").hidden=true;bg().forEach(el=>{el.inert=false;el.removeAttribute("aria-hidden")});if(ret&&lastFocus)lastFocus.focus()}
+function trap(e){const f=$$("#toc a, #toc button");if(!f.length)return;const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+$("#tocBtn").onclick=openToc;$("#tocClose").onclick=()=>closeToc(true);
+$("#toc").addEventListener("click",e=>{if(e.target.id==="toc")closeToc(true)});
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.classList.toggle("en",lang==="en");
+ document.documentElement.lang=lang==="en"?"en":"zh-Hant";
+ document.title=TITLE[lang];
+ $$("[data-al-zh]").forEach(el=>el.setAttribute("aria-label",lang==="zh"?el.dataset.alZh:el.dataset.alEn));
+ renderToc();renderCalc();renderBars();
+}
+$("#langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";try{localStorage.setItem("pr-lang",lang)}catch(e){}applyLang()};
+
+lang=detectLang();
+{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=N)cur=n-1}
+applyLang();
+show(cur,{focus:false});
+try{history.replaceState({p:cur},"",location.search+"#"+(cur+1))}catch(e){}
+})();
+</script>
+</body>
+</html>
