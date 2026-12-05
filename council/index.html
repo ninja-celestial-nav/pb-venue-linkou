@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Paddle Review · 場館經營特刊・續篇：先過七關，再簽約</title>
+<meta name="description" content="林口 2 面匹克球＋1 面 Padel 球館案，交給五位 AI 顧問與匿名互評：現在不簽，先過七道關卡。附租約試算器與可勾選的關卡清單。">
+<meta property="og:title" content="The Paddle Review · 先過七關，再簽約">
+<meta property="og:description" content="AI 議會判決：林口 2+1 球館現在不簽。10 年租金比全部投入還多，停損規則停不了租金。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://pb-venue-linkou.vercel.app/council/">
+<link rel="canonical" href="https://pb-venue-linkou.vercel.app/council/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+TC:wght@400;600;900&family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"QuoteFix";src:local("Georgia"),local("Times New Roman"),local("Liberation Serif"),local("DejaVu Serif"),local("Noto Serif");unicode-range:U+2018-201D}
+:root{
+ --paper:#F4F0E7;--paper2:#EBE5D8;--card:#FBF8F2;
+ --ink:#161513;--ink2:#3B3833;--mute:#6E675D;
+ --rule:rgba(22,21,19,.16);--rule2:rgba(22,21,19,.5);
+ --acc:#A3311D;--acc-soft:rgba(163,49,29,.09);--ok:#2F6B3A;--amber:#9A6A12;
+ --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+ --disp:"Playfair Display","Noto Serif TC",serif;
+ --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased}
+html.en body{font-family:"QuoteFix",var(--serif)}
+html:not(.en) [data-l="en"],html.en [data-l="zh"]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{text-wrap:balance}
+p,li,td{text-wrap:pretty}
+.nw{white-space:nowrap}
+.only-m{display:none}
+.swipe{display:none;margin-top:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:99}
+.skip:focus{left:8px}
+
+/* running head */
+header.run{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ink);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:10px clamp(14px,4vw,48px)}
+.mast{font-family:var(--disp);font-weight:800;font-size:22px;line-height:1;white-space:nowrap;text-decoration:none}
+.mast i{font-weight:400;color:var(--acc)}
+.run .mid{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+.run .right{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.03em}
+.run .right button{border:1px solid var(--ink);padding:4px 10px}
+.pill{background:var(--acc);color:#fff;padding:5px 12px;text-decoration:none;white-space:nowrap}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0;transition:width .5s cubic-bezier(.2,.7,.2,1)}
+
+/* pages */
+main{display:block}
+.page{display:none;max-width:1180px;margin:0 auto;padding:clamp(26px,5vw,56px) clamp(16px,4vw,48px) 110px}
+.page.on{display:block;animation:enter .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:clamp(20px,5vw,64px);align-items:end;border-bottom:1px solid var(--ink);padding-bottom:24px;margin-bottom:32px}
+h2.h{font-weight:900;font-size:clamp(28px,3.8vw,46px);line-height:1.2;outline:none}
+html.en h2.h,html.en .cover h1{font-family:var(--disp);font-weight:800;letter-spacing:-.01em}
+.rn{font-family:var(--disp);font-style:italic;font-weight:400;color:var(--acc);margin-right:.25em}
+.deck{color:var(--ink2);font-size:16.5px;line-height:1.85}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.src{font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--mute);margin-top:10px}
+.src a{color:var(--mute)}
+.ours{display:inline-block;font-family:var(--mono);font-size:12px;border:1px dashed var(--rule2);padding:0 6px;color:var(--mute);margin-left:4px;white-space:nowrap;line-height:1.6}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px)}
+.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.block{border-top:3px double var(--ink);padding:16px 0 22px}
+.block h3{font-size:20px;line-height:1.4;margin-bottom:8px}
+html.en .block h3{font-family:var(--disp);font-weight:700}
+.block ul{margin:6px 0 0 1.1em}.block li{margin:6px 0}
+.lede{font-size:17px;line-height:1.95;color:var(--ink2)}
+.lede::first-letter{float:left;font-weight:900;font-size:64px;line-height:.9;padding:8px 10px 0 0;color:var(--acc)}
+html.en .lede::first-letter{font-family:var(--disp);font-size:72px}
+.pull{font-weight:900;font-size:clamp(22px,2.6vw,30px);line-height:1.5;text-align:center;padding:30px clamp(0px,6vw,90px);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:34px 0}
+html.en .pull{font-family:var(--disp);font-style:italic;font-weight:700}
+.pull small{display:block;font-family:var(--mono);font-size:12px;font-weight:400;font-style:normal;color:var(--mute);margin-top:10px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);border-bottom:1px solid var(--ink);padding-bottom:36px}
+.issue{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute)}
+.bigmast{font-family:var(--disp);font-weight:800;font-size:clamp(32px,8.6vw,86px);line-height:1;white-space:nowrap;margin:10px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.bigmast i{font-weight:400;color:var(--acc)}
+.cover-top{display:flex;gap:clamp(16px,3vw,32px);align-items:flex-end}
+.big17{font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(110px,17vw,210px);line-height:.8;color:var(--acc)}
+.cover h1{font-weight:900;font-size:clamp(30px,4.4vw,52px);line-height:1.18;outline:none}
+.cover .sub{font-size:clamp(17px,1.8vw,21px);font-weight:600;line-height:1.6;margin:18px 0}
+.coverlines{border-left:1px solid var(--ink);padding-left:clamp(18px,3vw,36px)}
+.coverlines .label{display:block;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.cl{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.cl:last-child{border-bottom:0}
+.cl:hover h3{color:var(--acc)}
+.cl .n{font-family:var(--disp);font-style:italic;font-size:26px;line-height:1;color:var(--acc);grid-row:span 2}
+.cl h3{font-size:17.5px;line-height:1.4}
+html.en .cl h3{font-family:var(--disp);font-weight:700;font-size:19px}
+.cl p{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.gloss{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:28px}
+.gloss div{border-top:1px solid var(--ink);padding-top:10px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.gloss b{display:block;font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);letter-spacing:.02em}
+.codecard{border:1px solid var(--ink);padding:12px 14px;margin-top:22px;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:14.5px;background:var(--card)}
+.codecard code{font-family:var(--mono);background:var(--ink);color:var(--paper);padding:2px 10px;font-size:15px;letter-spacing:.04em}
+.codecard button{font:12.5px var(--mono);border:1px solid var(--ink);padding:3px 10px}
+.lk{font-family:var(--mono);font-size:12.5px;color:var(--acc)}
+.disc{font-size:13px;color:var(--mute);line-height:1.7;flex-basis:100%}
+
+/* market */
+.courtlist{border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.crow .k{font-family:var(--disp);font-style:italic;font-size:30px;line-height:1;color:var(--acc)}
+.crow b{font-size:16.5px}
+.crow .m{font-size:13.5px;color:var(--mute)}
+.crow .c{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding:10px 0;font-family:var(--mono);font-size:13px}
+.total b{font-family:var(--disp);font-size:34px;font-weight:700;font-style:italic;color:var(--acc)}
+.quiz{border:1px solid var(--ink);padding:18px 20px;background:var(--card)}
+.quiz .q{font-weight:900;font-size:19px;line-height:1.5;margin-bottom:12px}
+html.en .quiz .q{font-family:var(--disp);font-weight:700;font-size:21px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--ink);padding:6px 14px;font-family:var(--mono);font-size:14px}
+.opts button[aria-pressed="true"].right{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button[aria-pressed="true"].wrong{background:var(--acc);border-color:var(--acc);color:#fff}
+.reveal{margin-top:12px;font-size:15px;line-height:1.8;min-height:1em}
+.reveal[hidden]{display:none}
+.price{border-top:3px double var(--ink);margin-top:26px}
+.price table{width:100%;border-collapse:collapse;font-size:14.5px}
+.price td,.price th{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.price th{font-family:var(--mono);font-size:12px;font-weight:400;color:var(--mute);letter-spacing:.03em}
+.price td.n{font-family:var(--mono);white-space:nowrap}
+.price tr.us td{background:var(--acc-soft)}
+
+/* padel */
+.feature{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,34px);margin:30px 0}
+.feature h3{font-size:24px;line-height:1.4;margin-bottom:10px}
+html.en .feature h3{font-family:var(--disp);font-weight:700}
+.feature .cols>div{border-top:1px solid #57534c;padding-top:12px}
+.feature h4{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.04em;color:#e9a08f;margin-bottom:6px}
+.feature ul{margin-left:1.1em}.feature li{margin:7px 0;color:#e8e3d8}
+.feature .src{color:#bdb6a8}.feature .src a{color:#bdb6a8}
+.feature .ours{border-color:#8b857a;color:#cfc8bb}
+figure.draw{margin:26px 0 8px;border-top:1px solid var(--ink);padding-top:14px}
+figure.draw .sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
+figure.draw svg{display:block;width:100%;height:auto;max-width:780px}
+figure.draw figcaption{font-family:var(--mono);font-size:12px;color:var(--mute);margin-top:8px;line-height:1.7}
+svg text{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+svg .acc{fill:var(--acc)}
+svg .mut{fill:var(--mute)}
+svg .inv{fill:var(--paper)}
+
+/* ledger */
+table.ledger{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 8px}
+.ledger th,.ledger td{padding:11px 10px 11px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:baseline}
+.ledger thead th{font-family:var(--mono);font-size:12.5px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);letter-spacing:.02em}
+.ledger td.n{font-family:var(--mono);font-size:15px;white-space:nowrap}
+.ledger tr.hl td,.ledger tr.hl th{background:var(--acc-soft)}
+.ledger td.n.win{color:var(--acc);font-weight:500}
+.bars{margin-top:10px}
+.brow{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.brow .lab{font-size:14px;line-height:1.45}
+.brow .lab small{display:block;font-family:var(--mono);font-size:12px;color:var(--mute);line-height:1.5}
+.track{position:relative;height:56px}
+.axis0{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--ink)}
+.bar{position:absolute;height:20px;display:flex;align-items:center}
+.bar span{position:absolute;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.bar.a{top:5px;background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px);border:1px solid var(--mute)}
+.bar.b{top:31px;background:var(--acc)}
+.legend{display:flex;gap:18px;font-family:var(--mono);font-size:12.5px;color:var(--ink2);margin:8px 0 2px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.legend .la{background:repeating-linear-gradient(135deg,var(--mute) 0 2px,transparent 2px 6px);border:1px solid var(--mute)}
+.legend .lb{background:var(--acc)}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,36px);margin-top:10px}
+.stat3>div{border-top:3px double var(--ink);padding-top:12px}
+.stat3 .q{font-size:15px;line-height:1.6;margin-bottom:10px;color:var(--ink2)}
+.pair{display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+.pair div{font-family:var(--mono);font-size:12.5px;color:var(--mute)}
+.pair b{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:46px;line-height:1;color:var(--ink)}
+.pair .best b{color:var(--acc)}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.seg button{border:1px solid var(--ink);padding:5px 12px;font-family:var(--mono);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.slider{padding:12px 0;border-top:1px solid var(--rule)}
+.slider label{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.5}
+.slider output{font-family:var(--mono);font-size:15px;color:var(--acc);white-space:nowrap}
+.slider input{width:100%;accent-color:var(--acc);margin-top:8px}
+.slider .hint{font-family:var(--mono);font-size:12px;color:var(--mute)}
+.result{border:1px solid var(--ink);background:var(--card);padding:clamp(16px,2.4vw,26px);position:sticky;top:72px}
+.result .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.result .grid div{border-top:1px solid var(--rule);padding-top:8px}
+.result .grid b{display:block;font-family:var(--mono);font-size:20px;font-weight:500}
+.result .big{border-top:2px solid var(--ink);margin-top:16px;padding-top:12px}
+.result .big b{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(40px,5vw,58px);line-height:1.05}
+.result .big b.neg{color:var(--acc)}
+.need{margin-top:14px}
+.need .ln{display:grid;grid-template-columns:96px minmax(0,1fr) 74px;gap:8px;align-items:center;font-family:var(--mono);font-size:12.5px;margin:6px 0}
+.need .tr{height:10px;background:var(--paper2);position:relative}
+.need .fl{position:absolute;left:0;top:0;bottom:0;background:var(--acc)}
+.need .fl.ok{background:var(--ok)}
+.odds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px;align-items:start}
+
+/* operations */
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,4vw,48px)}
+.math{font-family:var(--mono);font-size:13px;background:var(--paper2);padding:10px 12px;margin:10px 0;line-height:1.7}
+
+/* guardrails */
+.meter{margin:18px 0 6px}
+.mtrack{position:relative;height:34px;display:flex}
+.meter{margin-top:40px}
+.gate.g1 em{transform:translateX(calc(-100% + 1px))}.gate.g2 em{transform:none}
+.mtrack div{height:100%}
+.z1{background:rgba(163,49,29,.75)}.z2{background:rgba(154,106,18,.55)}.z3{background:rgba(47,107,58,.6)}
+.mticks{position:relative;height:56px;font-family:var(--mono);font-size:12px}
+.mticks>span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap;text-align:center;line-height:1.45}
+.mticks>span b{display:block;font-size:15px;font-weight:500}
+.gate{position:absolute;top:-6px;height:46px;border-left:2px dashed var(--ink)}
+.gate em{position:absolute;top:-22px;left:-1px;transform:translateX(-50%);font-family:var(--mono);font-style:normal;font-size:12px;white-space:nowrap;background:var(--paper);padding:0 4px}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;margin-top:6px}
+.zones div{border-top:4px solid;padding-top:8px;font-size:14px;line-height:1.65}
+.zones .a{border-color:rgba(163,49,29,.75)}.zones .b{border-color:rgba(154,106,18,.55)}.zones .c{border-color:rgba(47,107,58,.6)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:8px}
+.steps>div{padding:14px 14px 14px 0;border-right:1px solid var(--rule)}
+.steps>div:last-child{border-right:0}
+.steps .when{font-family:var(--mono);font-size:12.5px;color:var(--acc)}
+.steps h4{font-size:17px;line-height:1.45;margin:4px 0 6px}
+html.en .steps h4{font-family:var(--disp);font-weight:700}
+.steps ul{margin-left:1.1em;font-size:14.5px}.steps li{margin:5px 0}
+table.five{width:100%;border-collapse:collapse;font-size:14.5px}
+.five th,.five td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.five th{font-family:var(--mono);font-size:12.5px;font-weight:500;border-bottom:1px solid var(--ink)}
+.five td:last-child{font-family:var(--mono);font-size:13px;color:var(--acc)}
+
+/* coach */
+.dark{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,34px);margin:8px 0 26px}
+.dark h3{font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin-bottom:8px}
+html.en .dark h3{font-family:var(--disp);font-weight:700}
+.dark .who{font-family:var(--mono);font-size:12.5px;color:#e9a08f;letter-spacing:.03em;margin-bottom:10px}
+.dark p{color:#e8e3d8}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.prices div{border:1px solid #5b574f;padding:12px 10px;text-align:center;font-size:13.5px;line-height:1.5;color:#d9d3c7}
+.prices b{display:block;font-family:var(--disp);font-size:28px;font-weight:700;color:var(--paper)}
+a.cta{display:inline-block;background:var(--acc);color:#fff;padding:9px 16px;text-decoration:none;margin:6px 8px 6px 0;font-family:var(--mono);font-size:13.5px}
+a.cta.ghost{background:none;border:1px solid var(--paper)}
+.dark code{font-family:var(--mono);background:var(--paper);color:var(--ink);padding:2px 9px;letter-spacing:.04em}
+.dark button{font:12.5px var(--mono);border:1px solid var(--paper);color:var(--paper);padding:3px 10px}
+.dark .disc{color:#bdb6a8}
+.dark .gloss2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin-top:16px;font-size:13.5px;color:#d9d3c7}
+.dark .gloss2 b{font-family:var(--mono);font-weight:500;color:var(--paper)}
+.first{border:2px solid var(--acc);padding:clamp(18px,2.6vw,28px);margin:8px 0 30px;background:var(--card)}
+.first .label{color:var(--acc)}
+.first h3{font-size:clamp(21px,2.4vw,27px);line-height:1.45;margin:6px 0 8px}
+html.en .first h3{font-family:var(--disp);font-weight:700}
+.fc .v{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;margin-bottom:4px}
+.fc .ok{color:var(--ok)}.fc .fix{color:var(--acc)}.fc .unk{color:var(--amber)}
+.fc ul{margin-left:1.1em;font-size:14.5px}.fc li{margin:8px 0}
+ol.sources{margin:10px 0 0 1.3em;columns:2;column-gap:40px;font-size:13.5px;line-height:1.7}
+ol.sources li{break-inside:avoid;margin:0 0 8px}
+ol.sources a{color:var(--ink2)}
+
+/* page end */
+a.next{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:44px;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);text-decoration:none}
+a.next .label{display:block}
+a.next .t{font-weight:900;font-size:clamp(19px,2.2vw,25px);line-height:1.35}
+html.en a.next .t{font-family:var(--disp);font-weight:700}
+a.next .arr{font-family:var(--disp);font-size:34px;color:var(--acc)}
+a.next:hover .t{color:var(--acc)}
+.invite{margin-top:14px;font-size:14.5px;color:var(--ink2)}
+.invite a{color:var(--acc);font-family:var(--mono);font-size:13px}
+
+/* folio + toc */
+footer.folio{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:1px solid var(--ink);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px clamp(14px,4vw,48px);font-family:var(--mono);font-size:12.5px}
+footer.folio button{border:1px solid var(--ink);padding:4px 14px}
+footer.folio button:disabled{opacity:.3;cursor:default}
+#fo em{font-family:var(--disp);font-style:italic;font-size:17px;color:var(--acc)}
+#toc{position:fixed;inset:0;z-index:40;background:rgba(22,21,19,.96);color:var(--paper);overflow:auto;padding:clamp(24px,6vw,70px) clamp(16px,4vw,48px)}
+#toc[hidden]{display:none}
+#toc .in{max-width:760px;margin:0 auto}
+#toc .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #57534c;padding-bottom:12px}
+#toc h2{font-family:var(--disp);font-weight:400;font-style:italic;font-size:26px}
+#toc .x{border:1px solid var(--paper);color:var(--paper);padding:4px 12px;font-family:var(--mono);font-size:12.5px}
+#toc ol{list-style:none}
+#toc a{display:grid;grid-template-columns:52px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid #3d3a35;text-decoration:none;align-items:baseline}
+#toc a .n{font-family:var(--disp);font-style:italic;color:#e9a08f;font-size:22px}
+#toc a .t{font-size:19px;line-height:1.4}
+#toc a .p{font-family:var(--mono);font-size:12px;color:#bdb6a8}
+#toc a[aria-current="page"] .t{color:#e9a08f}
+
+@media (max-width:900px){
+ .head,.cover,.cols,.cols.three,.calc,.odds,.tl,.gloss,.stat3{grid-template-columns:minmax(0,1fr)}
+ .coverlines{border-left:0;padding-left:0;margin-top:8px}
+ .gloss{gap:0}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps>div:nth-child(2){border-right:0}
+ .prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .result{position:static}
+ ol.sources{columns:1}
+ .zones{grid-template-columns:minmax(0,1fr);gap:10px}
+}
+@media (max-width:620px){
+ header.run{grid-template-columns:auto 1fr auto;gap:8px;padding:8px 12px}
+ .run .mid{display:none}
+ .mast{font-size:18px}
+ .hide-m{display:none}
+ .only-m{display:inline}
+ .run .right{gap:6px}
+ .run .right button{padding:3px 8px}
+ .pill{padding:4px 9px}
+ .cover-top{flex-direction:column;align-items:flex-start;gap:6px}
+ .brow{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .steps>div{border-right:0;border-bottom:1px solid var(--rule)}
+ .crow{grid-template-columns:40px minmax(0,1fr)}
+ .crow .c{grid-column:2}
+ .dark .gloss2{grid-template-columns:minmax(0,1fr)}
+ .result .grid b{font-size:18px}
+ .five{font-size:13.5px}
+ figure.draw svg{min-width:600px}
+ .swipe{display:block}
+ .mticks{height:100px}
+ .mticks>span.lo{top:50px}
+}
+
+/* council issue */
+.vote{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:13px;margin-top:14px}
+.vote .dots{display:flex;gap:6px}
+.vote i{width:18px;height:18px;border-radius:50%;background:var(--ink);display:inline-block}
+.vote i.go{background:none;border:2px solid var(--acc)}
+.verdict{background:var(--card);border:2px solid var(--acc);padding:clamp(18px,3vw,32px);margin:0 0 28px}
+.verdict h3{font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:900}
+html.en .verdict h3{font-family:var(--disp);font-weight:800}
+.verdict p{margin-top:10px;color:var(--ink2)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(16px,3vw,36px)}
+.nums>div{border-top:3px double var(--ink);padding-top:12px}
+.nums b{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(46px,6vw,76px);line-height:1;color:var(--acc);margin:6px 0 10px;white-space:nowrap}
+.nums b small{font-size:.4em;font-style:normal;font-family:var(--serif);margin-left:4px}
+.nums p{font-size:15px;line-height:1.7;color:var(--ink2)}
+.debates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.debates>div{border-top:1px solid #57534c;padding-top:14px}
+.debates h4{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:0;color:var(--paper);margin-bottom:10px}
+html.en .debates h4{font-family:var(--disp);font-weight:700}
+.side{border-left:3px solid #8b857a;padding:2px 0 2px 12px;margin:10px 0}
+.side.a{border-color:#e9a08f}
+.side .who{display:block;font-family:var(--mono);font-size:12.5px;color:#e9a08f;letter-spacing:.03em}
+.side.b .who{color:#cfc8bb}
+.side p{font-size:14.5px;line-height:1.7;color:#e8e3d8}
+.cbar{margin:10px 0}
+.cbar .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:4px}
+.cbar .l b{font-family:var(--mono);font-weight:500}
+.cbar .t{height:16px;background:var(--paper2)}
+.cbar .f{height:100%;background:var(--acc)}
+.cbar .f.inv{background:var(--ink)}
+.gatelist{list-style:none;border-top:1px solid var(--ink)}
+.gatelist li{border-bottom:1px solid var(--rule)}
+.gatelist button{display:grid;grid-template-columns:44px 30px minmax(0,1fr);gap:4px 12px;align-items:start;width:100%;text-align:left;padding:14px 0}
+.gatelist .n{font-family:var(--disp);font-style:italic;font-size:26px;line-height:1;color:var(--acc)}
+.gatelist .box{width:24px;height:24px;border:1.5px solid var(--ink);margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1}
+.gatelist button[aria-pressed="true"] .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.gatelist button[aria-pressed="true"] .box::after{content:"✓"}
+.gatelist b{font-size:17px;display:block;line-height:1.45}
+html.en .gatelist b{font-family:var(--disp)}
+.gatelist .d{display:block;font-size:14.5px;line-height:1.7;color:var(--ink2)}
+.gstatus{position:sticky;top:72px;border:1px solid var(--ink);background:var(--card);padding:clamp(16px,2.4vw,24px)}
+.gstatus b.big{display:block;font-family:var(--disp);font-style:italic;font-weight:700;font-size:clamp(48px,6vw,68px);line-height:1}
+.gstatus .msg{font-weight:900;font-size:19px;line-height:1.5;margin:8px 0}
+html.en .gstatus .msg{font-family:var(--disp);font-weight:700}
+.gstatus .msg.no{color:var(--acc)}.gstatus .msg.yes{color:var(--ok)}
+.gstatus button{font:12.5px var(--mono);border:1px solid var(--ink);padding:3px 10px;margin-top:6px}
+.rules{counter-reset:r;list-style:none}
+.rules li{counter-increment:r;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid #3d3a35;color:#e8e3d8;font-size:15px;line-height:1.7}
+.rules li::before{content:counter(r);font-family:var(--disp);font-style:italic;font-size:24px;color:#e9a08f;line-height:1.1}
+.sheetbox{background:var(--card);border:1px solid var(--ink);padding:clamp(16px,2.4vw,26px);box-shadow:6px 6px 0 var(--paper2)}
+.sheetbox .sig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.sheetbox .sig>span{border-top:1px solid var(--ink);padding-top:4px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+@media (max-width:900px){.nums,.debates{grid-template-columns:minmax(0,1fr)}.nums>div+div,.debates>div+div{margin-top:14px}.gstatus{position:static}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-skip><span data-l="zh">跳到內容</span><span data-l="en">Skip to content</span></a>
+<header class="run" id="runhead">
+ <a class="mast" href="#1" data-go="0">The Paddle <i>Review</i></a>
+ <span class="mid"><span data-l="zh">2026 年 12 月 · 場館經營特刊・續篇</span><span data-l="en">December 2026 · Venue Edition, Part Two</span></span>
+ <span class="right">
+  <button id="tocBtn" aria-haspopup="dialog" aria-controls="toc">≡<span class="hide-m"> <span data-l="zh">目錄</span><span data-l="en">Contents</span></span></button>
+  <button id="langBtn" data-al-zh="切換為英文" data-al-en="Switch to Chinese">中/EN</button>
+  <a class="pill" href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh"><span class="hide-m">預約教練課</span><span class="only-m">預約課程</span></span><span data-l="en"><span class="hide-m">Book a lesson</span><span class="only-m">Book</span></span></a>
+ </span>
+ <span id="prog"></span>
+</header>
+
+<main id="main">
+<!-- ===== 01 COVER -->
+<section class="page" id="p1" aria-labelledby="h1">
+ <div class="issue"><span data-l="zh">2026 年 12 月 · 場館經營特刊・續篇 · AI 議會判決</span><span data-l="en">December 2026 · Venue Edition, Part Two · The AI Council’s Verdict</span></div>
+ <div class="bigmast" aria-hidden="true">The Paddle <i>Review</i></div>
+ <div class="cover">
+  <div>
+   <div class="cover-top">
+    <div class="big17" aria-hidden="true">7</div>
+    <h1 id="h1" tabindex="-1"><span data-l="zh">先過七關，再簽約</span><span data-l="en">Seven Gates Before the Lease</span></h1>
+   </div>
+   <p class="sub"><span data-l="zh">上一期，我們算了林口一間 2 面匹克球＋1 面 Padel 球館的帳。這一期，我們把同一個案子交給五位 AI 顧問：各自從一個角度挑毛病，再匿名互評，最後由主席整合出判決。</span><span data-l="en">Last issue we did the sums for a Linkou club with two pickleball courts and one padel court. This issue we handed the same case to five AI advisors. Each attacked it from one angle, they reviewed each other anonymously, and a chairman wrote the verdict.</span></p>
+   <p class="lede"><span data-l="zh">判決很短：現在不簽 2+1，也不退回 1+1。真正的風險不在球場，而在一份比全部投入還大的租約。以下是議會的共識、分歧、互評才抓到的盲點，以及七道可以自己勾選的關卡。這是 AI 顧問的意見，不是會計師或律師的意見；金額與機率都是本刊試算。</span><span data-l="en">The verdict is short: don’t sign the 2+1 plan, and don’t fall back to 1+1 either. The real risk is not the courts but a lease larger than the whole investment. What follows is where the council agreed, where it split, the blind spot only the peer review caught, and seven gates you can tick off yourself. These are AI advisors’ views, not an accountant’s or a lawyer’s; every amount and probability is our model.</span></p>
+   <div class="codecard">
+    <span><span data-l="zh">Six Zero 官方商城結帳輸入</span><span data-l="en">At the Six Zero official store, enter</span></span><code>NINJA</code>
+    <button data-copy="NINJA"><span data-l="zh">複製折扣碼</span><span data-l="en">Copy code</span></button>
+    <a class="lk" href="https://www.sixzeropickleball.com/NINJA" target="_blank" rel="noopener"><span data-l="zh">官方商城 ↗</span><span data-l="en">Official store ↗</span></a>
+    <p class="disc"><span data-l="zh">揭露：Coach Ninja 是 Six Zero 官方品牌大使，透過此連結或折扣碼購買可能為其帶來推薦回饋。折扣碼享 10% 折扣；連結不會自動套用折扣碼，請於結帳時輸入。</span><span data-l="en">Disclosure: Coach Ninja is an official Six Zero brand ambassador and may earn a referral benefit from purchases via this link or code. The code gives 10% off; the link does not apply it automatically, so enter it at checkout.</span></p>
+   </div>
+  </div>
+  <nav class="coverlines" aria-labelledby="clh">
+   <span class="label" id="clh"><span data-l="zh">本期內容</span><span data-l="en">In this issue</span></span>
+   <a class="cl" href="#2" data-go="1"><span class="n">i</span><h3><span data-l="zh">判決：四比一，先驗證</span><span data-l="en">The verdict: four to one, test first</span></h3><p><span data-l="zh">議會怎麼運作、五位顧問各說了什麼。p.2</span><span data-l="en">How the council works and what each advisor said. p.2</span></p></a>
+   <a class="cl" href="#3" data-go="2"><span class="n">ii</span><h3><span data-l="zh">三個要先說出口的數字</span><span data-l="en">Three numbers to say first</span></h3><p><span data-l="zh">以及為什麼不退回 1+1。p.3</span><span data-l="en">And why not to fall back to 1+1. p.3</span></p></a>
+   <a class="cl" href="#4" data-go="3"><span class="n">iii</span><h3><span data-l="zh">基準情境偏樂觀的三個地方</span><span data-l="en">Where the base case leans optimistic</span></h3><p><span data-l="zh">價格、場地、租金。p.4</span><span data-l="en">Price, court size, rent. p.4</span></p></a>
+   <a class="cl" href="#5" data-go="4"><span class="n">iv</span><h3><span data-l="zh">議會吵的三件事</span><span data-l="en">What the council argued about</span></h3><p><span data-l="zh">直接做或先測、怎麼測、教練站哪裡。p.5</span><span data-l="en">Build or test, how to test, where the coach stands. p.5</span></p></a>
+   <a class="cl" href="#6" data-go="5"><span class="n">v</span><h3><span data-l="zh">盲點：停損規則停不了租金</span><span data-l="en">The blind spot: stop-loss rules don’t stop the rent</span></h3><p><span data-l="zh">附租約試算器。p.6</span><span data-l="en">With a lease calculator. p.6</span></p></a>
+   <a class="cl" href="#7" data-go="6"><span class="n">vi</span><h3><span data-l="zh">七道關卡，一關一關勾</span><span data-l="en">Seven gates, ticked one by one</span></h3><p><span data-l="zh">任何一關沒過，就不簽約。p.7</span><span data-l="en">Fail any one and you don’t sign. p.7</span></p></a>
+  </nav>
+ </div>
+ <div class="gloss">
+  <div><b><span data-l="zh">LLM 議會</span><span data-l="en">LLM council</span></b><span data-l="zh">讓多個 AI 各自作答、匿名互評、再由主席整合的做法，源自 Andrej Karpathy 2025 年公開的 llm-council 專案。本刊用 5 種思考角度的顧問。</span><span data-l="en">Several AIs answer separately, review each other anonymously, and a chairman synthesizes. The idea comes from Andrej Karpathy’s llm-council project (2025). We used five advisors with different angles.</span></div>
+  <div><b><span data-l="zh">淨高</span><span data-l="en">Clear height</span></b><span data-l="zh">地面到最低的樑或燈具的高度。FIP 規則要求室內 Padel 至少 6 公尺。</span><span data-l="en">From the floor to the lowest beam or light. FIP rules require at least 6 m for indoor padel.</span></div>
+  <div><b><span data-l="zh">原狀回復</span><span data-l="en">Restoration clause</span></b><span data-l="zh">租約結束時把廠房恢復原樣的義務，費用常由承租方負擔。</span><span data-l="en">The duty to return the building to its original state when the lease ends, usually at the tenant’s cost.</span></div>
+  <div><b><span data-l="zh">履約保障</span><span data-l="en">Performance guarantee</span></b><span data-l="zh">預收超過 5,000 元的會員或課程費，須為 50% 做信託、銀行保證或價金保管（教育部 Q&amp;A）。</span><span data-l="en">Prepaid membership or lesson fees over NT$5,000 need 50% covered by a trust, bank guarantee or escrow (Ministry of Education Q&amp;A).</span></div>
+ </div>
+ <a class="next" href="#2" data-go="1"><span><span class="label"><span data-l="zh">下一頁 · p.2</span><span data-l="en">Next · p.2</span></span><span class="t"><span data-l="zh">判決：四比一，先驗證</span><span data-l="en">The verdict: four to one, test first</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 02 VERDICT -->
+<section class="page" id="p2" aria-labelledby="h2">
+ <div class="head">
+  <h2 class="h" id="h2" tabindex="-1"><span class="rn">i.</span><span data-l="zh">四比一：先驗證，再談租約</span><span data-l="en">Four to One: Test First, Lease Later</span></h2>
+  <p class="deck"><span data-l="zh">五位顧問各自作答，沒有看過彼此的答案。四位得出同一個結論；主張直接做的那一位，也同意保留停損規則。</span><span data-l="en">The five advisors answered separately, without seeing each other’s answers. Four reached the same conclusion, and the one who said to build also kept the stop-loss rules.</span></p>
+ </div>
+ <div class="verdict">
+  <span class="label"><span data-l="zh">議會判決</span><span data-l="en">The verdict</span></span>
+  <h3><span data-l="zh">不簽 2+1，也不退回 1+1。</span><span data-l="en">Don’t sign 2+1. Don’t fall back to 1+1.</span></h3>
+  <p><span data-l="zh">先用 90 天分階段驗證七道關卡，全部過關才簽租約；任何一關沒過，就改成只有匹克球的小館，或直接放棄。一毛錢都沒花掉，也是好結果。</span><span data-l="en">Spend 90 days testing seven gates in stages, and sign a lease only if all of them pass. If any fails, go pickleball-only on a smaller scale, or walk away. Walking away having spent nothing is a good outcome too.</span></p>
+  <div class="vote" aria-label="4 votes to test first, 1 to build"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="go"></i></span><span><span data-l="zh">實心：先驗證（4）· 空心：直接做（1）</span><span data-l="en">Filled: test first (4) · Hollow: build now (1)</span></span></div>
+ </div>
+ <figure class="draw"><div class="sc">
+  <svg viewBox="0 0 640 250" role="img" data-al-zh="議會流程：五位顧問各自作答，匿名互評，主席整合成判決" data-al-en="Council process: five advisors answer separately, review anonymously, and a chairman writes the verdict">
+   <g font-size="12">
+    <rect x="10" y="10" width="150" height="34" fill="none" stroke="#161513"/><rect x="10" y="54" width="150" height="34" fill="none" stroke="#161513"/><rect x="10" y="98" width="150" height="34" fill="none" stroke="#161513"/><rect x="10" y="142" width="150" height="34" fill="none" stroke="#161513"/><rect x="10" y="186" width="150" height="34" fill="none" stroke="#A3311D" stroke-dasharray="4 3"/>
+    <text x="22" y="32" data-l="zh">反方</text><text x="22" y="32" data-l="en">Contrarian</text>
+    <text x="22" y="76" data-l="zh">第一性原理</text><text x="22" y="76" data-l="en">First principles</text>
+    <text x="22" y="120" data-l="zh">局外人</text><text x="22" y="120" data-l="en">Outsider</text>
+    <text x="22" y="164" data-l="zh">執行者</text><text x="22" y="164" data-l="en">Executor</text>
+    <text x="22" y="208" class="acc" data-l="zh">擴張派</text><text x="22" y="208" class="acc" data-l="en">Expansionist</text>
+    <path d="M160 27 L230 115 M160 71 L230 115 M160 115 L230 115 M160 159 L230 115 M160 203 L230 115" stroke="#6E675D" fill="none"/>
+    <rect x="230" y="88" width="150" height="54" fill="#A3311D" fill-opacity=".09" stroke="#161513"/>
+    <text x="242" y="110" data-l="zh">匿名互評 ×5</text><text x="242" y="110" data-l="en">Anonymous review ×5</text>
+    <text x="242" y="128" class="mut" data-l="zh">A–E，看不到是誰</text><text x="242" y="128" class="mut" data-l="en">labelled A–E</text>
+    <line x1="380" y1="115" x2="430" y2="115" stroke="#161513" stroke-width="1.5"/><path d="M424 110 L432 115 L424 120" fill="none" stroke="#161513" stroke-width="1.5"/>
+    <rect x="432" y="88" width="90" height="54" fill="none" stroke="#161513"/>
+    <text x="444" y="119" data-l="zh">主席整合</text><text x="444" y="119" data-l="en">Chairman</text>
+    <line x1="522" y1="115" x2="552" y2="115" stroke="#161513" stroke-width="1.5"/><path d="M546 110 L554 115 L546 120" fill="none" stroke="#161513" stroke-width="1.5"/>
+    <rect x="554" y="88" width="76" height="54" fill="#161513"/>
+    <text x="566" y="119" class="inv" data-l="zh">判決</text><text x="566" y="119" class="inv" data-l="en">Verdict</text>
+   </g>
+  </svg></div>
+  <p class="swipe label"><span data-l="zh">← 左右滑動看全圖 →</span><span data-l="en">← Swipe to see the whole drawing →</span></p>
+  <figcaption><span data-l="zh">流程改編自 Andrej Karpathy 的 llm-council：先各自作答，再匿名互評，最後由主席整合。虛線框是唯一主張直接做的顧問。</span><span data-l="en">Adapted from Andrej Karpathy’s llm-council: answer separately, review anonymously, then a chairman synthesizes. The dashed box is the one advisor who said to build now.</span></figcaption>
+ </figure>
+ <div class="cols" style="margin-top:20px">
+  <div class="block">
+   <h3><span data-l="zh">五位顧問，一句話</span><span data-l="en">Five advisors, one line each</span></h3>
+   <ul>
+    <li><span data-l="zh"><b>反方：</b>照現在的計畫，該走人；先用零資本測試。</span><span data-l="en"><b>Contrarian:</b> walk away from the plan as it stands; test with zero capital first.</span></li>
+    <li><span data-l="zh"><b>第一性原理：</b>2+1 還是 1+1 問錯了，真正的賭注是 Padel。</span><span data-l="en"><b>First principles:</b> 2+1 versus 1+1 is the wrong question; the real bet is padel.</span></li>
+    <li><span data-l="zh"><b>擴張派：</b>照做 2+1，而且做大。</span><span data-l="en"><b>Expansionist:</b> build 2+1, and think bigger.</span></li>
+    <li><span data-l="zh"><b>局外人：</b>七成情況拿不回錢，這句話應該第一個說。</span><span data-l="en"><b>Outsider:</b> seven in ten outcomes lose money, and that should be the first sentence.</span></li>
+    <li><span data-l="zh"><b>執行者：</b>現在不能簽；給一份 90 天、10 萬元以內的清單。</span><span data-l="en"><b>Executor:</b> nothing can be signed yet; here is a 90-day checklist under NT$100k.</span></li>
+   </ul>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">為什麼要互評</span><span data-l="en">Why the peer review matters</span></h3>
+   <p><span data-l="zh">互評時，五位審查者都選第一性原理的答案最強、擴張派的盲點最大。更重要的是，他們都抓到同一個所有顧問都漏掉的問題：租約（見 p.6）。單問一次 AI，這一點就不會出現。</span><span data-l="en">In the review round, all five reviewers picked the first-principles answer as strongest and the expansionist’s as the biggest blind spot. More important, all five found the same thing every advisor had missed: the lease (see p.6). Asking one AI once would never have surfaced it.</span></p>
+  </div>
+ </div>
+ <a class="next" href="#3" data-go="2"><span><span class="label"><span data-l="zh">下一頁 · p.3</span><span data-l="en">Next · p.3</span></span><span class="t"><span data-l="zh">三個要先說出口的數字</span><span data-l="en">Three numbers to say first</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 03 NUMBERS -->
+<section class="page" id="p3" aria-labelledby="h3">
+ <div class="head">
+  <h2 class="h" id="h3" tabindex="-1"><span class="rn">ii.</span><span data-l="zh">三個數字，要第一個說出口</span><span data-l="en">Three Numbers to Say First</span></h2>
+  <p class="deck"><span data-l="zh">局外人提醒：「2+1 比較穩」只代表它比 1+1 好，不代表會賺錢。</span><span data-l="en">As the outsider put it: “2+1 is steadier” only means it beats 1+1. It does not mean it makes money.</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></p>
+ </div>
+ <div class="nums">
+  <div><span class="label"><span data-l="zh">5 年內</span><span data-l="en">Within 5 years</span></span><b><span data-l="zh">約 70%</span><span data-l="en">~70%</span></b><p><span data-l="zh">模擬的情況裡，2+1 有約七成在 5 年內拿不回投入的錢。</span><span data-l="en">Of the simulated outcomes, about seven in ten do not repay the 2+1 investment within five years.</span></p></div>
+  <div><span class="label"><span data-l="zh">3 年內</span><span data-l="en">Within 3 years</span></span><b>0.4–1%</b><p><span data-l="zh">3 年內回本的機率。要做到，建置費得壓到約 327 萬。</span><span data-l="en">The chance of a three-year payback. Getting there means cutting the build cost to about NT$3.27M.</span></p></div>
+  <div><span class="label"><span data-l="zh">10 年租約</span><span data-l="en">A 10-year lease</span></span><b><span data-l="zh">1,845<small>萬</small></span><span data-l="en">NT$18.45M</span></b><p><span data-l="zh">10 年租金（205 坪 × 每坪 750 元），比開館總投入的 1,103 萬還多。</span><span data-l="en">Ten years of rent (205 ping at NT$750 per ping), more than the NT$11.03M total cash needed to open.</span></p></div>
+ </div>
+ <div class="cols" style="margin-top:30px">
+  <div class="quiz" data-quiz="odds">
+   <p class="q"><span data-l="zh">為什麼機率這麼低？先猜：哪一項最卡住 3 年回本？</span><span data-l="en">Why are the odds so low? Guess first: what blocks a three-year payback most?</span></p>
+   <div class="opts" role="group"><button aria-pressed="false" data-ans="0"><span data-l="zh">A · 使用率</span><span data-l="en">A · Utilization</span></button><button aria-pressed="false" data-ans="0"><span data-l="zh">B · 場租價格</span><span data-l="en">B · Court price</span></button><button aria-pressed="false" data-ans="1"><span data-l="zh">C · 建置費</span><span data-l="en">C · Build cost</span></button></div>
+   <div class="reveal" aria-live="polite" hidden><span data-l="zh"><b>建置費。</b>要 3 年回本，Padel 熱門時段得租出約 78%，或兩邊都比基準好 1.37 倍；只動建置費的話，要從約 879 萬壓到約 327 萬。機率來自 20 萬次模擬，在使用率、租金、建置超支（−5%～+30%）和開幕爬坡期的合理範圍內抽樣。</span><span data-l="en"><b>The build cost.</b> A three-year payback needs padel peak use of about 78%, or both sides 1.37 times the base case; moving only the build cost, it must drop from about NT$8.79M to about NT$3.27M. The odds come from 200,000 simulated runs sampling utilization, rent, build overrun (−5% to +30%) and the opening ramp-up.</span> <span class="ours"><span data-l="zh">本刊模擬</span><span data-l="en">Our simulation</span></span></div>
+  </div>
+  <div>
+   <table class="ledger">
+    <caption class="label" style="text-align:left;padding-bottom:6px"><span data-l="zh">為什麼不退回 1+1：真要蓋，2+1 還是比較好</span><span data-l="en">Why not 1+1: if anything is built, 2+1 is still better</span></caption>
+    <thead><tr><th scope="col"></th><th scope="col">1+1</th><th scope="col">2+1</th></tr></thead>
+    <tbody>
+     <tr><th scope="row"><span data-l="zh">5 年內回本機率</span><span data-l="en">5-year payback odds</span></th><td class="n"><span data-l="zh">約 13%</span><span data-l="en">~13%</span></td><td class="n win"><span data-l="zh">約 30%</span><span data-l="en">~30%</span></td></tr>
+     <tr><th scope="row"><span data-l="zh">Padel 沒人租時，匹克球打平門檻</span><span data-l="en">Pickleball break-even if padel earns nothing</span></th><td class="n">92%</td><td class="n win">64%</td></tr>
+     <tr><th scope="row"><span data-l="zh">基準情境每月淨賺</span><span data-l="en">Base-case monthly profit</span></th><td class="n"><span data-l="zh">約 7.6 萬</span><span data-l="en">~NT$76k</span></td><td class="n win"><span data-l="zh">約 13.7 萬</span><span data-l="en">~NT$137k</span></td></tr>
+     <tr><th scope="row"><span data-l="zh">開館要準備的現金</span><span data-l="en">Cash needed to open</span></th><td class="n"><span data-l="zh">約 923 萬</span><span data-l="en">~NT$9.23M</span></td><td class="n"><span data-l="zh">約 1,103 萬</span><span data-l="en">~NT$11.03M</span></td></tr>
+    </tbody>
+   </table>
+   <p class="src"><span data-l="zh">紅字為較好的一欄。本刊試算，假設見</span><span data-l="en">Red marks the better column. Our model; assumptions in </span><a href="../#4"><span data-l="zh">上一期 p.4</span><span data-l="en">last issue, p.4</span></a><span data-l="zh">。</span><span data-l="en">.</span></p>
+  </div>
+ </div>
+ <a class="next" href="#4" data-go="3"><span><span class="label"><span data-l="zh">下一頁 · p.4</span><span data-l="en">Next · p.4</span></span><span class="t"><span data-l="zh">基準情境偏樂觀的三個地方</span><span data-l="en">Where the base case leans optimistic</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 04 ASSUMPTIONS -->
+<section class="page" id="p4" aria-labelledby="h4">
+ <div class="head">
+  <h2 class="h" id="h4" tabindex="-1"><span class="rn">iii.</span><span data-l="zh">基準情境偏樂觀的三個地方</span><span data-l="en">Where the Base Case Leans Optimistic</span></h2>
+  <p class="deck"><span data-l="zh">每月淨賺 13.7 萬的基準情境，建立在三個偏樂觀的假設上。只改租金一項，回本就從 5.4 年拉到 8.6 年。</span><span data-l="en">The base case of NT$137k a month rests on three favorable assumptions. Change the rent alone and payback stretches from 5.4 to 8.6 years.</span></p>
+ </div>
+ <div class="cols three">
+  <div class="block">
+   <h3><span data-l="zh">價格：尖峰每小時 1,200 元</span><span data-l="en">Price: NT$1,200 an hour at peak</span></h3>
+   <p><span data-l="zh">比林口新開、有 4 面場的 PKL 還高。PKL 官網標價 NT$850 起，一位球友的開箱貼文記下的尖峰價約 1,150 元。</span><span data-l="en">Higher than PKL, the new four-court club in Linkou. PKL’s website lists rates from NT$850, and a player’s review post puts its peak rate at about NT$1,150.</span></p>
+   <p class="src"><a href="https://thepicklingclub.com/" target="_blank" rel="noopener">PKL</a> · <a href="https://github.com/wutiger555/picklemaster-tw/pull/52" target="_blank" rel="noopener">Picklemaster</a> · <a href="https://www.threads.com/@andy032493/post/De92BBPEotQ" target="_blank" rel="noopener">Threads</a></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">場地：最小尺寸的球場</span><span data-l="en">Courts: the minimum size</span></h3>
+   <p><span data-l="zh">試算每面以 50 坪計，是 USA Pickleball 的最小場地面積（30×60 呎）。新建場館建議 34×64 呎，每面約 61 坪，全館要約 227 坪，不然大廳得從 30 坪壓到約 8 坪。</span><span data-l="en">The model sizes each court at 50 ping, USA Pickleball’s minimum playing surface (30 × 60 ft). The preferred 34 × 64 ft for new builds is about 61 ping a court, so the hall needs about 227 ping, or the lobby shrinks from 30 ping to about 8.</span></p>
+   <p class="src"><a href="https://usapickleball.org/what-is-pickleball/court-diagram/outdoor-court-construction" target="_blank" rel="noopener">USA Pickleball</a> · <span data-l="zh">坪數換算為本刊試算</span><span data-l="en">ping conversion is our model</span></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">租金：每坪 750 元</span><span data-l="en">Rent: NT$750 per ping</span></h3>
+   <p><span data-l="zh">可能不是能合法當運動場的廠房價格。改成每坪 1,000 元：每月淨賺約 8.6 萬，約 8.6 年回本，10 年租約幾乎沒有餘裕。</span><span data-l="en">Possibly not the rent of a building legally usable as a sports venue. At NT$1,000 per ping, profit falls to about NT$86k a month and payback to about 8.6 years, leaving almost no room on a 10-year lease.</span></p>
+   <p class="src"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></p>
+  </div>
+ </div>
+ <p class="pull"><span data-l="zh">2+1 其實是用匹克球的收入養 Padel。真正的賭注是 Padel，而它要的 6 公尺淨高，還沒有人量過。</span><span data-l="en">2+1 really means pickleball pays for padel. The real bet is padel, and nobody has yet measured the 6 m of clear height it needs.</span><small><span data-l="zh">第一性原理顧問 · 淨高下限出自 FIP 規則</span><span data-l="en">The first-principles advisor · height minimum from the FIP rules</span></small></p>
+ <div class="cols">
+  <div class="block">
+   <h3><span data-l="zh">誰來經營，還沒人點名</span><span data-l="en">Nobody has been named to run it</span></h3>
+   <p><span data-l="zh">人事費每月 7.5 萬已經算在試算裡，但以臨打、聯賽、課程為主的經營，很可能需要更多工時。基準情境每月 13.7 萬，三位合資人分，每人約 4.6 萬，付不起任何一位全職投入的合夥人。</span><span data-l="en">Staff costs of NT$75k a month are already in the model, but a club built on open play, leagues and classes probably needs more hours. Split three ways, the base case’s NT$137k is about NT$46k each, not enough to pay any partner who works there full-time.</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">開館的真正資產是誰的</span><span data-l="en">Whose asset is the club, really</span></h3>
+   <p><span data-l="zh">附近已有 16 面場，新館能拿出來的差異只有兩樣：還沒被驗證的 Padel，和一群會固定出現的球友。後者通常屬於帶他們的教練，而教練往往不是出錢的人。試算要用「教練不參與」再跑一次。</span><span data-l="en">With 16 courts nearby, a new club has only two possible edges: unproven padel, and a group of players who reliably turn up. The second usually belongs to their coach, who is often not the one putting money in. Run the model again as if the coach were not involved.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+  </div>
+ </div>
+ <a class="next" href="#5" data-go="4"><span><span class="label"><span data-l="zh">下一頁 · p.5</span><span data-l="en">Next · p.5</span></span><span class="t"><span data-l="zh">議會吵的三件事</span><span data-l="en">What the council argued about</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 05 CLASHES -->
+<section class="page" id="p5" aria-labelledby="h5">
+ <div class="head">
+  <h2 class="h" id="h5" tabindex="-1"><span class="rn">iv.</span><span data-l="zh">議會吵的三件事</span><span data-l="en">What the Council Argued About</span></h2>
+  <p class="deck"><span data-l="zh">分歧不必抹平。這三件事，講道理的人也會有不同答案。</span><span data-l="en">Disagreements don’t need smoothing over. On these three questions, reasonable people still differ.</span></p>
+ </div>
+ <div class="feature">
+  <div class="debates">
+   <div>
+    <h4><span data-l="zh">直接做，還是先測？</span><span data-l="en">Build now, or test first?</span></h4>
+    <div class="side a"><span class="who"><span data-l="zh">擴張派</span><span data-l="en">EXPANSIONIST</span></span><p><span data-l="zh">照做 2+1，還要做大：企業聯賽、Padel 教練培訓、第二間分館。ASML 林口廠預計約 2,000 名員工，是現成的企業客。</span><span data-l="en">Build 2+1 and go bigger: corporate leagues, padel coach training, a second site. ASML’s Linkou site expects about 2,000 staff, a ready corporate market.</span></p></div>
+    <div class="side b"><span class="who"><span data-l="zh">其他四位</span><span data-l="en">THE OTHER FOUR</span></span><p><span data-l="zh">先驗證。「ASML 會帶來打 Padel 的歐洲員工」沒有出處，只是要測的假設；意向書沒有約束力，只算付了訂金的包場。</span><span data-l="en">Test first. “ASML will bring European padel players” has no source and is a hypothesis to test; letters of intent bind no one, so count only bookings with a deposit paid.</span></p></div>
+   </div>
+   <div>
+    <h4><span data-l="zh">用什麼方法測？</span><span data-l="en">How to test?</span></h4>
+    <div class="side a"><span class="who"><span data-l="zh">測社群</span><span data-l="en">TEST THE COMMUNITY</span></span><p><span data-l="zh">在現有球館包熱門時段，轉賣成分級臨打（每人 300 元，每小時約 1,600 元，對比場租約 1,150 元）。租來的場都填不滿，自己蓋的只會更難。</span><span data-l="en">Block-book peak hours at existing clubs and resell them as graded open play (NT$300 a head, about NT$1,600 an hour against about NT$1,150 rent). If rented courts won’t fill, built ones won’t either.</span></p></div>
+    <div class="side b"><span class="who"><span data-l="zh">測這棟樓</span><span data-l="en">TEST THE BUILDING</span></span><p><span data-l="zh">拿真實報價、請建築師看使用執照、實測淨高，再到附近球館現場數有幾面場在用。</span><span data-l="en">Get real quotes, have an architect read the use permit, measure the clear height, and count how many nearby courts are actually in use.</span></p></div>
+   </div>
+   <div>
+    <h4><span data-l="zh">教練站在哪裡？</span><span data-l="en">Where does the coach stand?</span></h4>
+    <div class="side a"><span class="who"><span data-l="zh">擴張派</span><span data-l="en">EXPANSIONIST</span></span><p><span data-l="zh">教練的人脈是這間館最大的優勢，應該當支薪的營運總監，再拿績效股份。</span><span data-l="en">The coach’s network is the club’s biggest edge: make him a paid programme director with a small performance stake.</span></p></div>
+    <div class="side b"><span class="who"><span data-l="zh">其他人</span><span data-l="en">THE OTHERS</span></span><p><span data-l="zh">正因為人脈是優勢，才是利益衝突的來源：只當支薪教練、公開說明會受益、不參與最後決定。</span><span data-l="en">Because the network is the edge, it is also the conflict of interest: a paid coach only, open about what he gains, and out of the final decision.</span></p></div>
+   </div>
+  </div>
+ </div>
+ <p class="deck"><span data-l="zh">本刊的看法：前兩個問題，答案是兩種都做，一個測「人會不會來」，一個測「這棟樓和這個價格成不成立」。第三個，我們站在多數這邊。</span><span data-l="en">Our view: on the first two, do both kinds of test, one for whether people will come and one for whether this building at this price works. On the third, we side with the majority.</span> <span class="ours"><span data-l="zh">本刊觀點</span><span data-l="en">Our view</span></span></p>
+ <p class="src"><a href="https://tw.stock.yahoo.com/news/asml-055815215.html" target="_blank" rel="noopener"><span data-l="zh">Yahoo 股市：ASML 進駐林口（2023 年 8 月）</span><span data-l="en">Yahoo Finance TW: ASML in Linkou (Aug 2023)</span></a></p>
+ <a class="next" href="#6" data-go="5"><span><span class="label"><span data-l="zh">下一頁 · p.6</span><span data-l="en">Next · p.6</span></span><span class="t"><span data-l="zh">盲點：停損規則停不了租金</span><span data-l="en">The blind spot: stop-loss rules don’t stop the rent</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 06 LEASE -->
+<section class="page" id="p6" aria-labelledby="h6">
+ <div class="head">
+  <h2 class="h" id="h6" tabindex="-1"><span class="rn">v.</span><span data-l="zh">停損規則停的是 Padel，不是租金</span><span data-l="en">The Stop-Loss Stops Padel, Not the Rent</span></h2>
+  <p class="deck"><span data-l="zh">五位顧問都漏掉、五位審查者都抓到的一點：第 6、12 個月的停損，只是把 Padel 改成匹克球，租金照付。拉一拉下面的數字。</span><span data-l="en">Every advisor missed it and every reviewer caught it: the month-6 and month-12 stop rules only turn padel into pickleball, and the rent keeps running. Try the numbers below.</span></p>
+ </div>
+ <div class="calc">
+  <div>
+   <div class="label" id="areaL"><span data-l="zh">面積</span><span data-l="en">Floor area</span></div>
+   <div class="seg" role="group" aria-labelledby="areaL">
+    <button data-area="205" aria-pressed="true"><span data-l="zh">205 坪（試算）</span><span data-l="en">205 ping (model)</span></button>
+    <button data-area="227" aria-pressed="false"><span data-l="zh">227 坪（建議尺寸）</span><span data-l="en">227 ping (preferred courts)</span></button>
+   </div>
+   <div class="slider"><label for="sR"><span><span data-l="zh">每坪月租金</span><span data-l="en">Rent per ping per month</span></span><output id="oR" for="sR"></output></label><input id="sR" type="range" min="500" max="1200" step="25" value="750"></div>
+   <div class="slider"><label for="sY"><span><span data-l="zh">租約年限</span><span data-l="en">Lease length</span></span><output id="oY" for="sY"></output></label><input id="sY" type="range" min="3" max="12" step="1" value="10"></div>
+   <div class="slider"><label for="sC"><span><span data-l="zh">第幾年就關門</span><span data-l="en">Closes in year</span></span><output id="oC" for="sC"></output></label><input id="sC" type="range" min="1" max="10" step="1" value="2"><span class="hint"><span data-l="zh">假設租約沒有提前解約條款</span><span data-l="en">Assumes the lease has no break clause</span></span></div>
+  </div>
+  <div class="result" aria-live="polite" id="leaseOut"></div>
+ </div>
+ <div class="cols three" style="margin-top:30px">
+  <div class="block">
+   <h3><span data-l="zh">簽約前先算：提早關門要賠多少</span><span data-l="en">Before signing: price an early closure</span></h3>
+   <ul><li><span data-l="zh">提前解約罰則與押金</span><span data-l="en">Break penalties and the deposit</span></li><li><span data-l="zh">個人保證要負的責任</span><span data-l="en">What any personal guarantee covers</span></li><li><span data-l="zh">廠房原狀回復的費用</span><span data-l="en">The cost of restoring the building</span></li><li><span data-l="zh">收不回的裝修費</span><span data-l="en">Fit-out money you can’t recover</span></li></ul>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">租約要談的三個條款</span><span data-l="en">Three clauses to negotiate</span></h3>
+   <ul><li><span data-l="zh">提前解約條款</span><span data-l="en">A break clause</span></li><li><span data-l="zh">免租裝修期</span><span data-l="en">A rent-free fit-out period</span></li><li><span data-l="zh">原狀回復費用的上限</span><span data-l="en">A cap on restoration costs</span></li></ul>
+   <p class="src"><span data-l="zh">「租約至少 10 年」放大了賺錢的空間，也放大了虧損。</span><span data-l="en">A lease of 10+ years widens the upside and the downside alike.</span></p>
+  </div>
+  <div class="block">
+   <h3><span data-l="zh">試算裡還沒有的</span><span data-l="en">Not yet in the model</span></h3>
+   <ul><li><span data-l="zh">6–8 公尺挑高鐵皮廠房的冷氣和除濕</span><span data-l="en">Cooling and dehumidifying a 6–8 m steel hall</span></li><li><span data-l="zh">消防與室內裝修許可</span><span data-l="en">Fire-safety and interior-renovation permits</span></li><li><span data-l="zh">匹克球擊球聲的噪音投訴</span><span data-l="en">Noise complaints about pickleball</span></li><li><span data-l="zh">二手 Padel 玻璃和人工草皮的轉售價值</span><span data-l="en">Resale value of used padel glass and turf</span></li></ul>
+  </div>
+ </div>
+ <p class="src"><span data-l="zh">本頁為本刊試算與觀點，不是法律意見；實際要負擔多少，依租約條款而定。</span><span data-l="en">This page is our model and our view, not legal advice; what you would actually owe depends on the lease.</span></p>
+ <a class="next" href="#7" data-go="6"><span><span class="label"><span data-l="zh">下一頁 · p.7</span><span data-l="en">Next · p.7</span></span><span class="t"><span data-l="zh">七道關卡，一關一關勾</span><span data-l="en">Seven gates, ticked one by one</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 07 GATES -->
+<section class="page" id="p7" aria-labelledby="h7">
+ <div class="head">
+  <h2 class="h" id="h7" tabindex="-1"><span class="rn">vi.</span><span data-l="zh">七道關卡，一關一關勾</span><span data-l="en">Seven Gates, Ticked One by One</span></h2>
+  <p class="deck"><span data-l="zh">任何一關沒過，就不簽約、不付訂金、不找包商。你的勾選只存在自己的瀏覽器裡。</span><span data-l="en">Fail any gate and you don’t sign, pay a deposit or hire a contractor. Your ticks stay in your own browser.</span> <span class="ours"><span data-l="zh">本刊建議</span><span data-l="en">Our suggestion</span></span></p>
+ </div>
+ <div class="calc">
+  <ol class="gatelist" id="gates">
+   <li><button aria-pressed="false" data-g="0"><span class="n">01</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">建物</span><span data-l="en">The building</span></b><span class="d"><span data-l="zh">建築師確認使用執照能合法做運動場；雷射實測樑下和燈具下的淨高，不到 6 公尺就不做 Padel。</span><span data-l="en">An architect confirms the use permit allows a sports venue; laser-measure the height under beams and lights, and drop padel below 6 m.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="1"><span class="n">02</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">真實數字</span><span data-l="en">Real numbers</span></b><span class="d"><span data-l="zh">3 個實際物件的租金、2 家 Padel 廠商報價（含運送和工期）、1 家地板報價；尖峰價改 1,150 元、租金用合法廠房的價格，再加上冷氣除濕和工時，重跑試算。</span><span data-l="en">Rents for 3 real listings, 2 padel supplier quotes (shipping and lead time included), 1 flooring quote; rerun the model with a NT$1,150 peak price, legal-building rent, cooling, dehumidifying and staff hours.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="2"><span class="n">03</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">市場</span><span data-l="en">The market</span></b><span class="d"><span data-l="zh">連續 4 週記錄附近球館熱門時段的訂場；不到約 55% 滿，基準情境就不成立。</span><span data-l="en">Log four weeks of peak bookings at nearby clubs; below about 55% full, the base case doesn’t hold.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="3"><span class="n">04</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">社群</span><span data-l="en">The community</span></b><span class="d"><span data-l="zh">至少 3 個月在現有球館包時段，轉賣臨打和聯賽，而且不虧錢。</span><span data-l="en">For at least three months, block-book existing courts and resell them as open play and leagues without losing money.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="4"><span class="n">05</span><span class="box" aria-hidden="true"></span><span><b>Padel</b><span class="d"><span data-l="zh">在現有 Padel 場辦付費體驗：40 人付費、20 人自費回訪、過半不是原本的學員。</span><span data-l="en">Paid tasters on an existing padel court: 40 paying, 20 who come back and pay again, more than half not existing students.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="5"><span class="n">06</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">會員</span><span data-l="en">Members</span></b><span class="d"><span data-l="zh">80～100 位創始會員實際付款；預收款的履約保障和退款方式，先問律師。</span><span data-l="en">80–100 founding members actually paying; check the prepayment guarantee and refund terms with a lawyer first.</span></span></span></button></li>
+   <li><button aria-pressed="false" data-g="6"><span class="n">07</span><span class="box" aria-hidden="true"></span><span><b><span data-l="zh">合夥與租約</span><span data-l="en">Partners and the lease</span></b><span class="d"><span data-l="zh">合資人簽一頁協議（誰上班、薪水、增資、退出、誰決定停損），成立有限公司；租約有提前解約條款、免租裝修期、原狀回復上限；第 1、2 年就關門的損失扛得住。</span><span data-l="en">Partners sign one page (who works, pay, capital calls, exit, who calls the stop) and form a limited company; the lease has a break clause, a rent-free fit-out and a restoration cap; everyone can bear a closure in year one or two.</span></span></span></button></li>
+  </ol>
+  <div class="gstatus" aria-live="polite" id="gstat"></div>
+ </div>
+ <div class="feature" style="margin-top:30px">
+  <h3><span data-l="zh">第五關只是最低門檻</span><span data-l="en">Gate five is only the floor</span> <span class="ours"><span data-l="zh">本刊試算</span><span data-l="en">Our model</span></span></h3>
+  <p style="color:#e8e3d8"><span data-l="zh">20 位回訪的人每週打一次，每月約 87 人次、22 個場時，只占 Padel 熱門時段約 11%。基準情境要 40%，等於每週約 74 人次。過了第五關，只代表可以繼續，不代表需求夠。</span><span data-l="en">Twenty returning players at once a week is about 87 visits and 22 court-hours a month, roughly 11% of padel peak time. The base case needs 40%, about 74 visits a week. Passing gate five means you may go on, not that demand is enough.</span></p>
+ </div>
+ <a class="next" href="#8" data-go="7"><span><span class="label"><span data-l="zh">下一頁 · p.8</span><span data-l="en">Next · p.8</span></span><span class="t"><span data-l="zh">學生找你一起開館時</span><span data-l="en">When your students ask you to help open a club</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+
+<!-- ===== 08 COACH -->
+<section class="page" id="p8" aria-labelledby="h8">
+ <div class="head">
+  <h2 class="h" id="h8" tabindex="-1"><span class="rn">vii.</span><span data-l="zh">學生找你一起開館時</span><span data-l="en">When Your Students Ask You to Help Open a Club</span></h2>
+  <p class="deck"><span data-l="zh">這期最難的一課不在帳上：被請來給意見的教練，自己也在局裡。</span><span data-l="en">The hardest lesson in this issue isn’t in the ledger: the coach asked for advice has a stake in the answer.</span></p>
+ </div>
+ <div class="cols">
+  <div class="dark" style="margin:0">
+   <div class="who"><span data-l="zh">教練的四條線 · 本刊觀點</span><span data-l="en">FOUR LINES FOR THE COACH · OUR VIEW</span></div>
+   <ol class="rules">
+    <li><span data-l="zh">不出資，驗證期間也不拿股份。</span><span data-l="en">Put no money in, and take no stake while the tests run.</span></li>
+    <li><span data-l="zh">公開說明館開了自己會受益，例如在那裡開課。</span><span data-l="en">Say openly that you would benefit if it opens, for example by teaching there.</span></li>
+    <li><span data-l="zh">可以當支薪的體驗課教練，把承諾的時數、會不會只在這裡教寫清楚。</span><span data-l="en">Coach the tasters for pay, and write down your committed hours and whether you would teach only there.</span></li>
+    <li><span data-l="zh">最後的數字交給獨立的會計師、建築師和律師把關，不是教練。</span><span data-l="en">Let an independent accountant, architect and lawyer sign off the numbers, not the coach.</span></li>
+   </ol>
+  </div>
+  <div class="sheetbox">
+   <span class="label" style="color:var(--acc)"><span data-l="zh">第一件事 · 本刊建議</span><span data-l="en">The first step · our suggestion</span></span>
+   <h3 style="font-size:22px;line-height:1.45;margin:6px 0 10px"><span data-l="zh">這週給合資人一頁紙，當場簽字：七關全過之前，不簽租約、不付訂金、不找包商。</span><span data-l="en">This week, hand the partners one page to sign: until all seven gates pass, no lease, no deposit, no contractor.</span></h3>
+   <p><span data-l="zh">開頭寫：「模擬中約七成情況 5 年內拿不回錢；10 年租金約 1,845 萬，比總投入 1,103 萬還多。」下面列出七道關卡、每一關的負責人、誰決定啟動停損，以及教練的四條線。</span><span data-l="en">Open with: “In about seven in ten simulated outcomes the money isn’t back in five years; ten years of rent, about NT$18.45M, is more than the NT$11.03M total investment.” Below it, the seven gates, an owner for each, who calls the stop, and the coach’s four lines.</span></p>
+   <div class="sig" aria-hidden="true"><span><span data-l="zh">合資人</span><span data-l="en">Partner</span></span><span><span data-l="zh">合資人</span><span data-l="en">Partner</span></span><span><span data-l="zh">合資人</span><span data-l="en">Partner</span></span></div>
+  </div>
+ </div>
+
+ <div class="dark" style="margin-top:28px">
+  <div class="who">NinjaPB Performance Academy · Coach Ninja</div>
+  <h3><span data-l="zh">雙北匹克球教練課</span><span data-l="en">Pickleball coaching in Taipei and New Taipei</span></h3>
+  <p><span data-l="zh">Coach Ninja：NinjaPB Performance Academy 創辦人、RPO Level 1 認證教練、Six Zero 官方品牌大使。每堂 60 分鐘，場地費另計；程度從新手到 DUPR 進階，平日白天、晚上與週末都有時段。</span><span data-l="en">Coach Ninja: founder of NinjaPB Performance Academy, RPO Level 1 certified, official Six Zero brand ambassador. 60 minutes per lesson, court fees extra; beginner to DUPR advanced, weekday daytime and evening or weekends.</span></p>
+  <div class="prices">
+   <div><b>NT$1,400</b><span data-l="zh">一對一 · 每小時</span><span data-l="en">One-to-one · per hour</span></div>
+   <div><b>NT$800</b><span data-l="zh">2 人班 · 每人每堂</span><span data-l="en">2 players · per person</span></div>
+   <div><b>NT$600</b><span data-l="zh">3 人班 · 每人每堂</span><span data-l="en">3 players · per person</span></div>
+   <div><b>NT$500</b><span data-l="zh">4 人班 · 每人每堂（整堂 NT$2,000）</span><span data-l="en">4 players · per person (NT$2,000 a group)</span></div>
+  </div>
+  <p><a class="cta" href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">預約教練課</span><span data-l="en">Book a lesson</span></a><a class="cta ghost" href="https://ig.me/m/ninjapbtw" target="_blank" rel="noopener"><span data-l="zh">IG 私訊 @ninjapbtw</span><span data-l="en">DM @ninjapbtw on Instagram</span></a><a class="cta ghost" href="https://pickleball-ninja.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">戰術手冊</span><span data-l="en">Tactics handbook</span></a></p>
+  <p style="margin-top:8px"><span data-l="zh">Six Zero 官方商城折扣碼</span><span data-l="en">Six Zero official-store code</span> <code>NINJA</code> <button data-copy="NINJA"><span data-l="zh">複製</span><span data-l="en">Copy</span></button> · <a href="https://www.sixzeropickleball.com/NINJA" target="_blank" rel="noopener" style="color:#e9a08f"><span data-l="zh">商城連結</span><span data-l="en">Store link</span></a></p>
+  <p class="disc"><span data-l="zh">揭露：Coach Ninja 是 Six Zero 官方品牌大使，使用折扣碼或連結購買可能為其帶來推薦回饋。折扣碼提供 10% 折扣；推薦連結不會自動套用折扣碼，請於結帳時輸入。課程價格以預約頁為準。</span><span data-l="en">Disclosure: Coach Ninja is an official Six Zero brand ambassador and may earn a referral benefit from purchases via the code or link. The code gives 10% off; the referral link does not apply it automatically, so enter it at checkout. Lesson prices are as on the booking page.</span></p>
+  <div class="gloss2">
+   <div><b>RPO</b> · <span data-l="zh">Racket Professional Organization，國際球拍運動教練認證機構。</span><span data-l="en">Racket Professional Organization, an international coach-certification body.</span></div>
+   <div><b>DUPR</b> · <span data-l="zh">Dynamic Universal Pickleball Rating，以比賽結果計算的匹克球等級分。</span><span data-l="en">Dynamic Universal Pickleball Rating, a rating calculated from match results.</span></div>
+  </div>
+ </div>
+
+ <h3 class="label" style="font-size:12.5px;margin-top:10px"><span data-l="zh">本期查證</span><span data-l="en">This issue’s fact-check</span></h3>
+ <div class="cols three fc">
+  <div class="block"><div class="v ok"><span data-l="zh">已查證</span><span data-l="en">CONFIRMED</span></div><ul>
+   <li><span data-l="zh">Andrej Karpathy 於 2025 年 11 月公開 llm-council：各自作答、匿名互評、主席整合。</span><span data-l="en">Andrej Karpathy published llm-council in November 2025: separate answers, anonymous review, a chairman’s synthesis.</span></li>
+   <li><span data-l="zh">PKL 林口 4 面場，官網標價 NT$850 起。</span><span data-l="en">PKL in Linkou has four courts and lists rates from NT$850.</span></li>
+   <li><span data-l="zh">FIP：室內淨高最低 6 公尺，新建建議 8 公尺。</span><span data-l="en">FIP: 6 m minimum indoor clear height, 8 m suggested for new builds.</span></li>
+   <li><span data-l="zh">USA Pickleball：最小場地 30×60 呎，新建建議 34×64 呎。</span><span data-l="en">USA Pickleball: 30 × 60 ft minimum surface, 34 × 64 ft preferred for new builds.</span></li>
+   <li><span data-l="zh">ASML 林口廠預計約 2,000 名員工（2023 年報導）。</span><span data-l="en">ASML’s Linkou site expects about 2,000 staff (2023 report).</span></li>
+   <li><span data-l="zh">預收超過 5,000 元須為 50% 做履約保障。</span><span data-l="en">Prepayments over NT$5,000 need a 50% guarantee.</span></li>
+  </ul></div>
+  <div class="block"><div class="v fix"><span data-l="zh">已修正（議會原稿）</span><span data-l="en">CORRECTED (COUNCIL DRAFTS)</span></div><ul>
+   <li><span data-l="zh">「試算沒算人力」→ 人事費每月 7.5 萬已在試算裡；議會說得太重。</span><span data-l="en">“Labour is missing from the model” → NT$75k a month of staff cost is already in it; the council overstated this.</span></li>
+   <li><span data-l="zh">「75＋61＋61＝197 坪，205 坪只剩 8 坪」→ 205 坪原本就含 30 坪大廳；用建議尺寸，全館要約 227 坪。</span><span data-l="en">“75 + 61 + 61 = 197 ping, leaving 8 of 205” → the 205 already includes a 30-ping lobby; with preferred-size courts the hall needs about 227 ping.</span></li>
+   <li><span data-l="zh">「ASML 會帶來打 Padel 的歐洲員工」→ 找不到出處，只保留「預計約 2,000 名員工」，並標為待測假設。</span><span data-l="en">“ASML brings European padel players” → no source found; only “about 2,000 staff expected” is kept, and the rest is marked a hypothesis.</span></li>
+  </ul></div>
+  <div class="block"><div class="v unk"><span data-l="zh">假設與觀點</span><span data-l="en">ASSUMPTIONS AND VIEWS</span></div><ul>
+   <li><span data-l="zh">所有金額、機率與租約試算都是本刊試算，不是報價或真實統計。</span><span data-l="en">All amounts, odds and the lease calculator are our model, not quotes or real-world statistics.</span></li>
+   <li><span data-l="zh">議會是 AI 顧問的意見，不是會計師或律師的意見；租約建議不是法律意見。</span><span data-l="en">The council is AI advisors, not an accountant or lawyer; the lease advice is not legal advice.</span></li>
+   <li><span data-l="zh">PKL 尖峰 1,150 元出自球友貼文；二手 Padel 設備的轉售價值為本刊觀點。</span><span data-l="en">PKL’s NT$1,150 peak comes from a player’s post; padel equipment resale value is our view.</span></li>
+  </ul></div>
+ </div>
+
+ <h3 class="label" style="font-size:12.5px;margin-top:26px"><span data-l="zh">資料來源</span><span data-l="en">Sources</span></h3>
+ <ol class="sources">
+  <li><a href="../"><span data-l="zh">上一期：林口的第 17 面球場（場館經營特刊）</span><span data-l="en">Last issue: The 17th Court in Linkou (Venue Edition)</span></a></li>
+  <li><a href="https://github.com/karpathy/llm-council" target="_blank" rel="noopener">Andrej Karpathy · llm-council</a></li>
+  <li><a href="https://languagelog.ldc.upenn.edu/nll/?p=72058" target="_blank" rel="noopener"><span data-l="zh">Language Log · “LLM Council”（2025 年 11 月）</span><span data-l="en">Language Log · “LLM Council” (Nov 2025)</span></a></li>
+  <li><a href="https://thepicklingclub.com/" target="_blank" rel="noopener">PKL The Pickling Club</a></li>
+  <li><a href="https://github.com/wutiger555/picklemaster-tw/pull/52" target="_blank" rel="noopener">Picklemaster Taiwan</a> <span data-l="zh">· 球場更新</span><span data-l="en">· court update</span></li>
+  <li><a href="https://www.threads.com/@andy032493/post/De92BBPEotQ" target="_blank" rel="noopener">Threads @andy032493</a> <span data-l="zh">· PKL 開箱</span><span data-l="en">· PKL review</span></li>
+  <li><a href="https://www.lta.org.uk/490bb5/siteassets/compete/padel/file/rules-of-padel.pdf" target="_blank" rel="noopener"><span data-l="zh">FIP Padel 規則（LTA 轉載）</span><span data-l="en">FIP Rules of Padel (via the LTA)</span></a></li>
+  <li><a href="https://usapickleball.org/what-is-pickleball/court-diagram/outdoor-court-construction" target="_blank" rel="noopener"><span data-l="zh">USA Pickleball · 場地建造</span><span data-l="en">USA Pickleball · court construction</span></a></li>
+  <li><a href="https://tw.stock.yahoo.com/news/asml-055815215.html" target="_blank" rel="noopener"><span data-l="zh">Yahoo 股市 · ASML 進駐林口（2023 年 8 月）</span><span data-l="en">Yahoo Finance TW · ASML in Linkou (Aug 2023)</span></a></li>
+  <li><a href="https://ws.moe.edu.tw/001/Upload/3/relfile/9411/89545/fcf417a9-b936-4345-a5fe-b2945db3eabe.pdf" target="_blank" rel="noopener"><span data-l="zh">教育部 · 健身服務定型化契約 Q&amp;A</span><span data-l="en">Ministry of Education · fitness-service contract Q&amp;A</span></a></li>
+  <li><a href="https://ninjapb.vercel.app/" target="_blank" rel="noopener"><span data-l="zh">NinjaPB 預約頁 · 課程價格</span><span data-l="en">NinjaPB booking page · lesson prices</span></a></li>
+ </ol>
+ <a class="next" href="../"><span><span class="label"><span data-l="zh">延伸閱讀 · 上一期</span><span data-l="en">Read next · last issue</span></span><span class="t"><span data-l="zh">林口的第 17 面球場：帳本、試算器與停損線</span><span data-l="en">The 17th Court in Linkou: the ledger, the calculator, the stop-loss</span></span></span><span class="arr" aria-hidden="true">→</span></a>
+</section>
+</main>
+
+<div id="toc" role="dialog" aria-modal="true" aria-labelledby="tocTitle" hidden>
+ <div class="in">
+  <div class="top"><h2 id="tocTitle"><span data-l="zh">目錄</span><span data-l="en">Contents</span></h2><button class="x" id="tocClose"><span data-l="zh">關閉 Esc</span><span data-l="en">Close Esc</span></button></div>
+  <ol id="tocList"></ol>
+ </div>
+</div>
+<footer class="folio" id="folio">
+ <button id="prev" data-al-zh="上一頁" data-al-en="Previous page">←</button>
+ <span id="fo" aria-live="polite"></span>
+ <button id="next" data-al-zh="下一頁" data-al-en="Next page">→</button>
+</footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const N=8;
+const PAGES=[["封面","Cover"],["判決：四比一","The verdict"],["三個數字","Three numbers"],["偏樂觀的假設","Optimistic assumptions"],["議會的分歧","The disagreements"],["盲點：租約","The blind spot"],["七道關卡","Seven gates"],["教練角落與查證","Coach’s Corner"]];
+const TITLE={zh:"The Paddle Review · 場館經營特刊・續篇：先過七關，再簽約",en:"The Paddle Review · Venue Edition, Part Two: Seven Gates Before the Lease"};
+let lang="zh",cur=0,lastFocus=null;
+const L=(z,e)=>lang==="zh"?z:e;
+function detectLang(){
+ try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="zh")return q}catch(e){}
+ try{const s=localStorage.getItem("pr-lang");if(s==="en"||s==="zh")return s}catch(e){}
+ const ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||"zh"];
+ return ls.some(x=>/^zh/i.test(x))?"zh":"en";
+}
+function money(v){const a=Math.abs(v);if(lang==="zh")return (a/1e4).toLocaleString("en-US",{maximumFractionDigits:a<1e6?1:0})+" 萬";
+ if(a>=1e6)return "NT$"+(a/1e6).toFixed(2)+"M";return "NT$"+Math.round(a/1e3)+"k"}
+
+/* ---------- lease calculator ---------- */
+const INVEST=11030000;
+const ls={area:205,rent:750,years:10,close:2};
+function renderLease(){
+ const sC=$("#sC");sC.max=ls.years;if(ls.close>ls.years)ls.close=ls.years;sC.value=ls.close;
+ $("#oR").textContent=(lang==="zh"?"":"NT$")+ls.rent.toLocaleString("en-US")+(lang==="zh"?" 元":"");
+ $("#oY").textContent=ls.years+L(" 年"," years");
+ $("#oC").textContent=L("第 "+ls.close+" 年","year "+ls.close);
+ const m=ls.area*ls.rent,total=m*12*ls.years,left=m*12*(ls.years-ls.close);
+ const mx=Math.max(total,INVEST),w=x=>(x/mx*100).toFixed(1)+"%";
+ $("#leaseOut").innerHTML=`<div class="label">${L("租約試算","Lease check")} · ${ls.area} ${L("坪","ping")}</div>
+ <div class="big"><span class="label">${L("整份租約的租金","Rent over the whole lease")}</span><b class="${total>INVEST?"neg":""}">${money(total)}</b></div>
+ <div class="cbar"><div class="l"><span>${L("租金總額","Total rent")}</span><b>${money(total)}</b></div><div class="t"><div class="f" style="width:${w(total)}"></div></div></div>
+ <div class="cbar"><div class="l"><span>${L("開館總投入","Total cash to open")}</span><b>${money(INVEST)}</b></div><div class="t"><div class="f inv" style="width:${w(INVEST)}"></div></div></div>
+ <div class="grid" style="margin-top:12px">
+  <div><span class="label">${L("每月租金","Monthly rent")}</span><b>${money(m)}</b></div>
+  <div><span class="label">${L("第 "+ls.close+" 年底關門，還剩","Closing after year "+ls.close+", still owed")}</span><b>${money(left)}</b></div>
+ </div>
+ <p class="src">${total>INVEST?L("租金總額比開館總投入還多 "+money(total-INVEST)+"。","Total rent exceeds the cash to open by "+money(total-INVEST)+"."):L("租金總額低於開館總投入。","Total rent is below the cash to open.")} ${L("只算租金，不含水電與其他費用；本刊試算。","Rent only, no utilities or other costs; our model.")}</p>`;
+ $$("[data-area]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.area===ls.area));
+}
+
+/* ---------- gates ---------- */
+let gates=[0,0,0,0,0,0,0];
+try{const g=JSON.parse(localStorage.getItem("pr-gates")||"null");if(Array.isArray(g)&&g.length===7)gates=g.map(x=>x?1:0)}catch(e){}
+function renderGates(){
+ $$("#gates button").forEach((b,i)=>b.setAttribute("aria-pressed",gates[i]?"true":"false"));
+ const n=gates.reduce((a,b)=>a+b,0),all=n===7;
+ $("#gstat").innerHTML=`<span class="label">${L("過關進度","Progress")}</span><b class="big">${n} / 7</b>
+ <p class="msg ${all?"yes":"no"}">${all?L("七關全過：可以開始談租約。","All seven passed: you can start negotiating the lease."):L("還不能簽約、付訂金或找包商。","Not yet: no lease, no deposit, no contractor.")}</p>
+ <p class="src">${all?L("簽之前，仍請獨立的會計師、建築師和律師看過。","Before signing, still have an independent accountant, architect and lawyer review it."):L("還差 "+(7-n)+" 關。","Gates left: "+(7-n)+".")}</p>
+ <button id="gReset">${L("清除勾選","Clear ticks")}</button>`;
+}
+function saveGates(){try{localStorage.setItem("pr-gates",JSON.stringify(gates))}catch(e){}}
+
+/* ---------- navigation ---------- */
+const pages=$$(".page");
+function setFolio(){
+ $("#fo").innerHTML=`<em>${String(cur+1).padStart(2,"0")}</em> / 08 · ${L(PAGES[cur][0],PAGES[cur][1])}`;
+ $("#prev").disabled=cur===0;$("#next").disabled=cur===N-1;
+ $("#prog").style.width=((cur+1)/N*100)+"%";
+ $$("#tocList a").forEach((a,i)=>{if(i===cur)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+}
+function show(i,opts){
+ opts=opts||{};i=Math.max(0,Math.min(N-1,i));const changed=i!==cur;cur=i;
+ pages.forEach((p,k)=>p.classList.toggle("on",k===i));
+ setFolio();
+ if(opts.push){try{history.pushState({p:i},"","#"+(i+1))}catch(e){}}
+ if(changed||opts.focus){window.scrollTo(0,0);if(opts.focus!==false){const h=pages[i].querySelector("h1,h2.h");if(h)h.focus({preventScroll:true})}}
+}
+function go(i){if(i<0||i>=N)return;show(i,{push:true,focus:true})}
+window.go=go;
+document.addEventListener("click",e=>{
+ const sk=e.target.closest("[data-skip]");
+ if(sk){e.preventDefault();const h=pages[cur].querySelector("h1,h2.h");if(h)h.focus();return}
+ const g=e.target.closest("[data-go]");
+ if(g){e.preventDefault();closeToc(false);go(+g.dataset.go);return}
+ const cp=e.target.closest("[data-copy]");
+ if(cp){const v=cp.dataset.copy;const done=()=>{const o=cp.innerHTML;cp.textContent=L("已複製","Copied");setTimeout(()=>{cp.innerHTML=o},1400)};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,done)}else{done()}}catch(err){done()}return}
+ const q=e.target.closest(".quiz .opts button");
+ if(q){const box=q.closest(".quiz");box.querySelectorAll(".opts button").forEach(b=>{b.setAttribute("aria-pressed","false");b.classList.remove("right","wrong")});
+  q.setAttribute("aria-pressed","true");q.classList.add(q.dataset.ans==="1"?"right":"wrong");box.querySelector(".reveal").hidden=false;return}
+ const ar=e.target.closest("[data-area]");if(ar){ls.area=+ar.dataset.area;renderLease();return}
+ const gb=e.target.closest("#gates button");if(gb){const k=+gb.dataset.g;gates[k]=gates[k]?0:1;saveGates();renderGates();return}
+ if(e.target.closest("#gReset")){gates=[0,0,0,0,0,0,0];saveGates();renderGates();return}
+});
+$("#sR").addEventListener("input",e=>{ls.rent=+e.target.value;renderLease()});
+$("#sY").addEventListener("input",e=>{ls.years=+e.target.value;renderLease()});
+$("#sC").addEventListener("input",e=>{ls.close=+e.target.value;renderLease()});
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+document.addEventListener("keydown",e=>{
+ if(!$("#toc").hidden){if(e.key==="Escape"){e.preventDefault();closeToc(true)}else if(e.key==="Tab"){trap(e)}return}
+ const t=document.activeElement&&document.activeElement.tagName;if(["INPUT","SELECT","TEXTAREA"].includes(t))return;
+ if(e.key==="ArrowRight")go(cur+1);else if(e.key==="ArrowLeft")go(cur-1);
+});
+window.addEventListener("popstate",()=>{const n=parseInt(location.hash.slice(1));show(n>=1&&n<=N?n-1:0,{focus:true})});
+
+/* ---------- contents dialog ---------- */
+const bg=()=>[$("#main"),$("#runhead"),$("#folio")];
+function renderToc(){
+ $("#tocList").innerHTML=PAGES.map((p,i)=>`<li><a href="#${i+1}" data-go="${i}"><span class="n">${["—","i","ii","iii","iv","v","vi","vii"][i]}</span><span class="t">${L(p[0],p[1])}</span><span class="p">p.${i+1}</span></a></li>`).join("");
+ setFolio();
+}
+function openToc(){lastFocus=document.activeElement;$("#toc").hidden=false;bg().forEach(el=>{el.inert=true;el.setAttribute("aria-hidden","true")});const a=$("#tocList a[aria-current]")||$("#tocList a");a&&a.focus()}
+function closeToc(ret){if($("#toc").hidden)return;$("#toc").hidden=true;bg().forEach(el=>{el.inert=false;el.removeAttribute("aria-hidden")});if(ret&&lastFocus)lastFocus.focus()}
+function trap(e){const f=$$("#toc a, #toc button");if(!f.length)return;const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+$("#tocBtn").onclick=openToc;$("#tocClose").onclick=()=>closeToc(true);
+$("#toc").addEventListener("click",e=>{if(e.target.id==="toc")closeToc(true)});
+
+/* ---------- language ---------- */
+function applyLang(){
+ document.documentElement.classList.toggle("en",lang==="en");
+ document.documentElement.lang=lang==="en"?"en":"zh-Hant";
+ document.title=TITLE[lang];
+ $$("[data-al-zh]").forEach(el=>el.setAttribute("aria-label",lang==="zh"?el.dataset.alZh:el.dataset.alEn));
+ renderToc();renderLease();renderGates();
+}
+$("#langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";try{localStorage.setItem("pr-lang",lang)}catch(e){}applyLang()};
+
+lang=detectLang();
+{const n=parseInt(location.hash.slice(1));if(n>=1&&n<=N)cur=n-1}
+applyLang();
+show(cur,{focus:false});
+try{history.replaceState({p:cur},"",location.search+"#"+(cur+1))}catch(e){}
+})();
+</script>
+</body>
+</html>
